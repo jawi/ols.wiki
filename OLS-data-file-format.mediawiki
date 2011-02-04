@@ -24,9 +24,10 @@ The following headers are understood by the current client:
 * ''Compressed'': (Boolean, mandatory) should always be set to '''true''';
 * ''AbsoluteLength'': (Integer, mandatory) defines the total number of samples taken. Can be used together with the sample rate to determine the total capture time;
 * ''CursorEnabled'': (Boolean, optional) defines whether or not cursors are to be enabled;
-* ''Cursor0''..''Cursor9'': (Long integer, optional) defines the time values of the individual cursors (up to ten).
+* ''Cursor0''..''Cursor9'': (Long integer, optional) defines the time values of the individual cursors (up to ten), their values should be between 0 (zero) and ''AbsoluteLength'';
+* ''TriggerPosition'': (Integer, optional) defines the sample number at which the (last) trigger fired. Should be between 0 (zero) and ''Size''.
 
-Integer values are expected to be ''32-bit signed values'', while Long integers are expected to be ''64-bit signed values''. Booleans are expected as ''true'' or ''false'' string values.  
+Integer values are expected to be ''32-bit signed values'', while Long integers are expected to be ''64-bit signed values''. Booleans are expected as ''true'' or ''false'' string values. Note that unless otherwise noted, all values are considered zero-based, that is, starting at zero.
 
 === Sample data ===
 
