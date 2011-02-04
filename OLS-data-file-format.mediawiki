@@ -1,6 +1,6 @@
 == OLS data file format ==
 
-''version 1.1: January 7, 2011''
+''version 1.2: February 4, 2011''
 
 For storing captured data to files, the OLS uses the data format as used by the original sump client. The format is plain text, and rather easy to parse.
 
