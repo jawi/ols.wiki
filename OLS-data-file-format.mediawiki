@@ -1,6 +1,6 @@
 == OLS data file format ==
 
-''version 1.3: February 10th, 2011''
+''version 1.3: February 11th, 2011''
 
 
 For storing captured data to files, the OLS uses the data format as used by the original sump client. The format is plain text, and rather easy to parse.
@@ -23,7 +23,7 @@ The following headers are understood by the current client (bold face denotes th
 
 * <tt>Size</tt>: (integer, '''optional''') defines the absolute number of samples the file contains. If provided, it will be used to check the number of samples in the file. If absent, this check will be omitted and the total number of samples will be used as size instead;
 * <tt>Rate</tt>: (integer, mandatory) defines the original sample rate, in Hertz, at which the data was taken;
-* <tt>Channels</tt>: (integer, mandatory) defines the number of channels in the sample data, should be 8, 16, 24 or 32;
+* <tt>Channels</tt>: (integer, mandatory) defines the number of channels in the sample data, should be between <tt>0</tt>..<tt>32</tt> (inclusive);
 * <tt>EnabledChannels</tt>: (integer, optional) defines which channel groups are enabled (unused at the moment);
 * <tt>Compressed</tt>: (boolean, '''optional''') only for backward compatibility, should always be set to <tt>true</tt>;
 * <tt>AbsoluteLength</tt>: (integer, '''optional''') defines the maximum timestamp in the capture. If omitted, the value of the ''last'' seen sample timestamp plus some padding will be used instead. Can be used together with the sample rate to determine the total capture time;
