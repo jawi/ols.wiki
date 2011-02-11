@@ -21,17 +21,17 @@ In which the ''&lt;name&gt;'' is a predefined header name (case sensitive!), and
 
 The following headers are understood by the current client (bold face denotes the latest changes in semantics):
 
-* ''Size'': (integer, '''optional''') defines the absolute number of samples the file contains. If provided, it will be used to check the number of samples in the file. If absent, this check will be omitted and the total number of samples will be used as size instead;
-* ''Rate'': (integer, mandatory) defines the original sample rate, in Hertz, at which the data was taken;
-* ''Channels'': (integer, mandatory) defines the number of channels in the sample data, should be 8, 16, 24 or 32;
-* ''EnabledChannels'': (integer, optional) defines which channel groups are enabled (unused at the moment);
-* ''Compressed'': (boolean, '''optional''') only for backward compatibility, should always be set to <tt>true</tt>;
-* ''AbsoluteLength'': (integer, '''optional''') defines the maximum timestamp in the capture. If omitted, the value of the ''last'' seen sample timestamp plus some padding will be used instead. Can be used together with the sample rate to determine the total capture time;
-* ''CursorEnabled'': (boolean, optional) defines whether or not cursors are to be enabled, defaults to <tt>false</tt> (not enabled);
-* ''Cursor0''..''Cursor9'': (long integer, optional) defines the time values of the individual cursors (up to ten), their values should be between 0 (zero) and ''AbsoluteLength'';
-* ''CursorA'' is an alias for ''Cursor0'', and is used for backward compatibility;
-* ''CursorB'' is an alias for ''Cursor1'', and is used for backward compatibility;
-* ''TriggerPosition'': (integer, optional) defines the sample number at which the (last) trigger fired. Should be between 0 (zero) and ''Size''.
+* <tt>Size</tt>: (integer, '''optional''') defines the absolute number of samples the file contains. If provided, it will be used to check the number of samples in the file. If absent, this check will be omitted and the total number of samples will be used as size instead;
+* <tt>Rate</tt>: (integer, mandatory) defines the original sample rate, in Hertz, at which the data was taken;
+* <tt>Channels</tt>: (integer, mandatory) defines the number of channels in the sample data, should be 8, 16, 24 or 32;
+* <tt>EnabledChannels</tt>: (integer, optional) defines which channel groups are enabled (unused at the moment);
+* <tt>Compressed</tt>: (boolean, '''optional''') only for backward compatibility, should always be set to <tt>true</tt>;
+* <tt>AbsoluteLength</tt>: (integer, '''optional''') defines the maximum timestamp in the capture. If omitted, the value of the ''last'' seen sample timestamp plus some padding will be used instead. Can be used together with the sample rate to determine the total capture time;
+* <tt>CursorEnabled</tt>: (boolean, optional) defines whether or not cursors are to be enabled, defaults to <tt>false</tt> (not enabled);
+* <tt>Cursor0</tt>..<tt>Cursor9</tt>: (long integer, optional) defines the time values of the individual cursors (up to ten), their values should be between 0 (zero) and <tt>AbsoluteLength</tt>;
+* <tt>CursorA</tt> is an alias for <tt>Cursor0</tt>, and is used for backward compatibility;
+* <tt>CursorB</tt> is an alias for <tt>Cursor1</tt>, and is used for backward compatibility;
+* <tt>TriggerPosition</tt>: (integer, optional) defines the sample number at which the (last) trigger fired. Should be between 0 (zero) and <tt>Size</tt>.
 
 
 Integer values are expected to be ''32-bit signed values'', while long integers are expected to be ''64-bit signed values''. Booleans are expected as ''true'' or ''false'' string values. Note that unless otherwise noted, all values are considered zero-based, that is, starting at zero.
