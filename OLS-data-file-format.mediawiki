@@ -1,40 +1,50 @@
 == OLS data file format ==
 
-''version 1.2: February 4, 2011''
+''version 1.3: February 10th, 2011''
+
 
 For storing captured data to files, the OLS uses the data format as used by the original sump client. The format is plain text, and rather easy to parse.
 
-If a line starts with a semicolon (;), it will be regarded as a header, or metadata. These headers contain information about the actual sample data, such as sample rate, capture length, and so on. If a line does '''not''' start with a semicolon, but contains only ''hexadecimal digits'' and ''one at-sign'' (@), it will be regarded as sample data.
+If a line starts with a semicolon (<tt>;</tt>), it will be regarded as a header, or metadata. These headers contain information about the actual sample data, such as sample rate, capture length, and so on. If a line does '''not''' start with a semicolon, but contains only ''digits'', ''hexadecimal digits'' and one ''at-sign'' (<tt>@</tt>), it will be regarded as sample data.
 All other lines are to be ignored.
+
+Note that the current data file format is ''forward compatible'', meaning that data files produced by ''older'' versions of the client (or even the original SUMP-client) should be interpreted correctly by ''newer'' versions of the client. It is '''not''' guaranteed that data files written by ''newer'' versions of the client are be interpreted correctly by ''older'' versions of the client.
 
 === Headers ===
 
-Headers start with a semicolon and are always a single line (so, terminated with carriage-return and/or line-feed). Headers contain of a key-value pair separated by a colon (:). The format of a header is:
+
+Headers start with a semicolon and are always a single line (so, terminated with carriage-return and/or line-feed). Headers contain of a key-value pair separated by a colon (<tt>:</tt>). The format of a header is:
 
   ;<name>: <value>
 
 In which the ''&lt;name&gt;'' is a predefined header name (case sensitive!), and the ''&lt;value&gt;'' an arbritary value for that particular header. 
 
-The following headers are understood by the current client:
+The following headers are understood by the current client (bold face denotes the latest changes in semantics):
 
-* ''Size'': (Integer, mandatory) defines the absolute number of samples the file contains;
-* ''Rate'': (Integer, mandatory) defines the original sample rate, in Hertz, at which the data was taken;
-* ''Channels'': (Integer, mandatory) defines the number of channels in the sample data, should be 8, 16, 24 or 32;
-* ''EnabledChannels'': (Integer, optional) defines which channel groups are enabled (unused at the moment);
-* ''Compressed'': (Boolean, mandatory) should always be set to '''true''';
-* ''AbsoluteLength'': (Integer, mandatory) defines the total number of samples taken. Can be used together with the sample rate to determine the total capture time;
-* ''CursorEnabled'': (Boolean, optional) defines whether or not cursors are to be enabled;
-* ''Cursor0''..''Cursor9'': (Long integer, optional) defines the time values of the individual cursors (up to ten), their values should be between 0 (zero) and ''AbsoluteLength'';
-* ''TriggerPosition'': (Integer, optional) defines the sample number at which the (last) trigger fired. Should be between 0 (zero) and ''Size''.
+* ''Size'': (integer, '''optional''') defines the absolute number of samples the file contains. If provided, it will be used to check the number of samples in the file. If absent, this check will be omitted and the total number of samples will be used as size instead;
+* ''Rate'': (integer, mandatory) defines the original sample rate, in Hertz, at which the data was taken;
+* ''Channels'': (integer, mandatory) defines the number of channels in the sample data, should be 8, 16, 24 or 32;
+* ''EnabledChannels'': (integer, optional) defines which channel groups are enabled (unused at the moment);
+* ''Compressed'': (boolean, '''optional''') only for backward compatibility, should always be set to <tt>true</tt>;
+* ''AbsoluteLength'': (integer, '''optional''') defines the maximum timestamp in the capture. If omitted, the value of the ''last'' seen sample timestamp plus some padding will be used instead. Can be used together with the sample rate to determine the total capture time;
+* ''CursorEnabled'': (boolean, optional) defines whether or not cursors are to be enabled, defaults to <tt>false</tt> (not enabled);
+* ''Cursor0''..''Cursor9'': (long integer, optional) defines the time values of the individual cursors (up to ten), their values should be between 0 (zero) and ''AbsoluteLength'';
+* ''CursorA'' is an alias for ''Cursor0'', and is used for backward compatibility;
+* ''CursorB'' is an alias for ''Cursor1'', and is used for backward compatibility;
+* ''TriggerPosition'': (integer, optional) defines the sample number at which the (last) trigger fired. Should be between 0 (zero) and ''Size''.
 
-Integer values are expected to be ''32-bit signed values'', while Long integers are expected to be ''64-bit signed values''. Booleans are expected as ''true'' or ''false'' string values. Note that unless otherwise noted, all values are considered zero-based, that is, starting at zero.
+
+Integer values are expected to be ''32-bit signed values'', while long integers are expected to be ''64-bit signed values''. Booleans are expected as ''true'' or ''false'' string values. Note that unless otherwise noted, all values are considered zero-based, that is, starting at zero.
 
 === Sample data ===
 
-Sample data are always a single line (similar as headers) consisting of hexadecimal digits (0-9, a-f, A-F) and an at-sign (@). The format of sample data is:
+
+Sample data are always a single line (similar as headers) consisting of hexadecimal digits (<tt>0-9</tt>, <tt>a-f</tt>, <tt>A-F</tt>) and an at-sign (<tt>@</tt>). The format of sample data is:
 
   <sample value>@<sample number>
 
-In which the ''&lt;sample number&gt;'' is the '''decimal''' (base 10) representation of the absolute sample number, and ''&lt;sample value&gt;'' the '''hexadecimal''' (base 16) representation of the sample value itself.
+In which the ''&lt;sample number&gt;'' is the '''decimal''' (base<sub>10</sub>) representation of the absolute sample number, and ''&lt;sample value&gt;'' the '''hexadecimal''' (base<sub>16</sub>) representation of the sample value itself.
 
-Note that the ''Size'' header '''must''' match the total count of sample data.
+The ''sample value'' is defined as an unsigned integer (32-bit), ranging from <tt>0x0</tt> to <tt>0x7fffffff</tt> (= 2<sup>31</sup>-1). The ''sample number'' is defined as an unsigned long integer (64-bit), ranging from <tt>0x0</tt> to <tt>0x7fffffffffffffff</tt> (= 2<sup>63</sup>-1).
+
+Note that, if defined in the header, the ''Size'' header '''must''' match the total count of sample data.
