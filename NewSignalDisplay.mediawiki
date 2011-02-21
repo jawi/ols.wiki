@@ -1,22 +1,20 @@
 = New signal display component =
 
-The new signal display component is a total rewrite of the existing signal
-display component. Reasons for this are that the current component is:
+
+The new signal display component is a total rewrite of the existing signal display component. Reasons for this are that the current component is:
 
 * Hard to maintain, the code is needlessly complex and tangled;
-* Slow, the performance was tweaked a bit, but it should be a lot faster.
-  Especially when the continuous sampling mode is introduced;
-* Makes "hard" assumptions about the availability of information, number of
-  channels and so on.
+* Slow, the performance was tweaked a bit, but it should be a lot faster. Especially when the continuous sampling mode is introduced;
+* Makes "hard" assumptions about the availability of information, number of channels and so on.
 
 == Feature set ==
+
 
 The new signal display component shall support:
 
 * Fast drawing of signals up to 32 channels;
 * Allow channel reordering through D&D;
-* Introduce a new timeline that provides detailed time information at all zoom
-  levels;
+* Introduce a new timeline that provides detailed time information at all zoom levels;
 * Configurable channel labels;
 * Configurable channel colors (either predefined or by using color schemes);
 * Showing channel indexes beside the channel label;
@@ -30,13 +28,13 @@ The new signal display component shall support:
 
 == Performance requirements ==
 
-* The signal drawing for 8 channels should be in the magnitude of tens of
-  microseconds and scale linearly;
+
+* The signal drawing for 8 channels should be in the magnitude of tens of microseconds and scale linearly;
 * ...
 
 == Non-functional requirements ==
 
+
 * The component should be tested through unit tests as much as possible;
-* All keyboard shortcuts/accelerators should adhere to the Human Interface
-  guidelines as defined for Gnome, Mac OSX and Windows as much as possible;
+* All keyboard shortcuts/accelerators should adhere to the Human Interface guidelines as defined for Gnome, Mac OSX and Windows as much as possible;
 
