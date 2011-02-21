@@ -36,6 +36,7 @@ The 0.9 release is mainly focusing on adding additional functionality, such as d
 
 == Version 1.0 ==
 
+
 Will start as a stabilized version of the 0.9.9 release. The focus of the 1.0 release will be to unify the annotations and reports used by the decoder tools into a single data structure that is easier to use and has more configuration
 options. Additional decoder tools will be added and existing decoder tools will be extended with functionality to provide more and better information.
 
