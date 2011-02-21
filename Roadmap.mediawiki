@@ -1,13 +1,69 @@
 This page will explain the roadmap for the OLS client.
 
-== Version <1.0 ==
+== Version 0.9 ==
 
-...
+The 0.9 release is mainly focusing on adding additional functionality, such as
+device profiles, decoder tools, and so on, and to provide better usability and
+portability.
+
+=== Version 0.9.4 ===
+
+* Fix the implicit user settings;
+* Enable device profiles to parameterize the various "types" of SUMP-
+  compatible devices;
+* Enhance usability by enabling keyboard shortcuts & adding menu options;
+* Add application icons for all platforms;
+* Test support for Solaris;
+* Bugfixes.
+
+=== Version 0.9.5 ===
+
+* The signal display component's code is frozen and will not be updated until
+  the [NewSignalDisplay|new signal display component] is finished. Only
+  immediate bugfixes are allowed;
+* Support for 200MHz captures will be tested and fixed, if needed;
+* All decoder tools have a suitable testsuite to keep an eye on regression;
+* ...
+
+=== Version 0.9.[6-8] ===
+
+* ...
+
+=== Version 0.9.9 ===
+
+* The new signal display component will be introduced and all of its
+  functionality will be merged into the existing code;
+* Channel colors can be configured using either custom or predefined color
+  schemes; 
+* Additional channel properties can be configured by double clicking on a
+  channel's label;
+* Documentation on the usage of the decoder tools, main signal display
+  component, and so on, is added to the GitHub wiki;
+* Human Interface Guidelines for Gnome, Mac OS and Windows have been taken into
+  consideration and the client should adhere as much as possible to these
+  guidelines;
+* Stabilization for the 1.0 release.
 
 == Version 1.0 ==
 
-...
+Will start as a stabilized version of the 0.9.9 release. The focus of the 1.0
+release will be to unify the annotations and reports used by the decoder tools
+into a single data structure that is easier to use and has more configuration
+options. Additional decoder tools will be added and existing decoder tools will
+be extended with functionality to provide more and better information.
 
-== Version 2.0 ==
+=== Version 1.0+ ===
 
-...
+* Provide additional support for the extended HP16550 trigger functionality as
+  present in IED/dogsbody's firmware. This requires an overhaul of the existing
+  configuration dialog;
+* Provide support for continuous sampling modes;
+* Provide better installation and upgrade functionality.
+
+== Future versions ==
+
+The idea is to make the OLS client a versatile and *very* usable platform for
+multiple logic analyzers. Support for other LAs could be added and even support
+for other interfaces, like USB is added. 
+
+
