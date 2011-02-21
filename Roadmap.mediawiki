@@ -15,7 +15,7 @@ The 0.9 release is mainly focusing on adding additional functionality, such as d
 
 === Version 0.9.5 ===
 
-* The signal display component's code is frozen and will not be updated until the [NewSignalDisplay|new signal display component] is finished. Only immediate bugfixes are allowed;
+* The signal display component's code is frozen and will not be updated until the [NewSignalDisplay new signal display component] is finished. Only immediate bugfixes are allowed;
 * Support for 200MHz captures will be tested and fixed, if needed;
 * All decoder tools have a suitable testsuite to keep an eye on regression;
 * ...
