@@ -2,6 +2,7 @@ This page will explain the roadmap for the OLS client.
 
 == Version 0.9 ==
 
+
 The 0.9 release is mainly focusing on adding additional functionality, such as device profiles, decoder tools, and so on, and to provide better usability and portability.
 
 === Version 0.9.4 ===
@@ -45,6 +46,7 @@ options. Additional decoder tools will be added and existing decoder tools will 
 * Provide better installation and upgrade functionality.
 
 == Future versions ==
+
 
 The idea is to make the OLS client a versatile and *very* usable platform for multiple logic analyzers. Support for other LAs could be added and even support for other interfaces, like USB is added. 
 
