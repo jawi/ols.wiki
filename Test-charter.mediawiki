@@ -1,3 +1,85 @@
-This page will explain the test charter for testing future/upcoming releases of the OLS client.
+== Purpose ==
 
-...
+
+The purpose of this test charter is to have some sort of guideline for testing new/upcoming releases of the OLS client. The intended audience of this document are (beta) testers of the OLS client.
+
+This document will describe some basic use cases the OLS client needs to fulfil and shows the areas of interest that might need additional testing effort. Of course, if any other test cases are needed, they can be performed at will.
+
+
+== Tests ==
+
+
+In the following sections, some of the basic testing areas are covered. All additional test cases that might be of interest can be performed at will and will always lead to better software. Any additions to this charter is possible and can be discussed on the [http://dangerousprototypes.com/forum/viewforum.php?f=57 forum].
+
+
+=== Platform tests ===
+
+
+These tests are intended to verify whether the OLS client works on the target platform. Current supported target platforms are:
+
+* Linux 32/64-bit (any flavour);
+* Microsoft Windows 32/64-bit (XP, Vista, W7);
+* Mac OSX 32/64-bit (10.5+);
+* Sun Solaris 32-bit ('''no''' 64-bit!).
+
+
+The precondition for this test is that a valid ''Java Runtime Environment'' is installed. Currently supported is version '''1.6.x'''.
+
+The following points of interest are to be considered:
+
+* Does the installation package extract without errors on the target platform?
+* When possible, are the correct icons shown for the program (e.g., on Mac OS)?
+* Does the OLS client start with the provided scripts (if needed) directly without the need to change any (file and/or directory) attributes?
+* Does the console (if available) show any exceptions and/or errors?
+
+
+=== Acquisition tests ===
+
+
+These tests are to verify whether the "core" of the OLS client, the acquisition of signals, works correctly. The following points of interest are to be considered:
+
+* Does the capture dialog show the correct port(s), or can the desired port to be added manually?
+* Does a basic capture with the desired port work? Are the results of this capture as expected?
+* Are other capturing settings taken into consideration? Are the results of these captures as expected?
+* Do the device profiles work for the desired device (provided the device is present)?
+
+
+=== Tooling tests ===
+
+
+There are several plugins that provide additional tooling, such as protocol decoders, exporting functionality and so on. Most of these plugins are also covered by automatic tests (JUnit), providing some insights on their expected behaviour.  The following points of interest are to be considered:
+
+* Does the protocol decoder/exporter/... start properly?
+* Are its settings retained after closing any of its dialogs?
+* (''optional'') is the result of the protocol decoder/exporter/... as expected?
+
+
+=== User interface/usability tests ===
+
+
+These tests are to verify whether the UI and (basic) usability aspects work for the OLS client. These tests are ''very'' platform specific and involve the following areas of interest:
+
+* Do the basic shortcut keys work for the target platform (CTRL+W to close a dialog, Escape to cancel a dialog, and so on);
+* Do other platform specific usability features that are available work as expected?
+* Are user settings retained after closing the client?
+
+
+=== Other tests ===
+
+
+Most probably, a new release of the OLS client also provides bugfixes for issues that are reported on GitHub. The convention is to mark ''all'' bugs/features/improvements that are fixed and/or delivered in a new release as '''done'''. When possible, all items with the tag "done" need to be tested.
+
+
+== Communication ==
+
+
+For each new release, a subtopic will be created on the [http://dangerousprototypes.com/forum/viewforum.php?f=57 Dangerous Prototypes forums]. This subtopic will be open ''only'' during the testing period and should be used ''only'' to communicate either successful or unsuccessful tests/testcases. The topic starter post will be used to inform tester where the upcoming release is to be found, and, when possible, the progress of testing (including a potential release date).
+
+''Note:'' a test is considered successful if it succeeds without any errors/unexpected behaviour. 
+
+When a tester has performed several tests (either successfully or unsuccessfully), it should be reported in the subtopic. At least the following information should be present:
+
+* The tested target platform(s);
+* The outcome of the test(s) (and if unsuccessful, the expected outcome);
+* The results of any tested GitHub issues, ''including'' the issue-number.
+
