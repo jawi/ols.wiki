@@ -23,7 +23,9 @@ These tests are intended to verify whether the OLS client works on the target pl
 * Sun Solaris 32-bit ('''no''' 64-bit!).
 
 
+
 The precondition for this test is that a valid ''Java Runtime Environment'' is installed. Currently supported is version '''1.6.x'''.
+
 
 The following points of interest are to be considered:
 
@@ -82,4 +84,5 @@ When a tester has performed several tests (either successfully or unsuccessfully
 * The tested target platform(s);
 * The outcome of the test(s) (and if unsuccessful, the expected outcome);
 * The results of any tested GitHub issues, ''including'' the issue-number.
+
 
