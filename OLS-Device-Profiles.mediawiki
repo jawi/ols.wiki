@@ -1,0 +1,24 @@
+In the 0.9.4 release of the OLS client, the concept of "device profiles" is introduced. A device profile describes the exact functionality that is supported by a SUMP-compatible client. For example, how many samples it can store, or if triggers are supported, and so on.
+
+== Format ==
+
+
+Device profiles are simple text-based configuration files, which are read by the OLS client at runtime. This makes it easy to make changes to existing device profiles, or to create additional device profiles without any knowledge about Java or any other programming language.
+
+The syntax of a device profile file consist of simple key-value pairs and comments. 
+
+Key-value pairs are placed on ''one'', ''single'' line. The key and value are separated by a <tt>=</tt> character, optionally surrounded by white space (tabs/spaces). Values are free-format and can contain any character apart from newline/carriage return characters (<tt>\r</tt>, <tt>\n</tt>). Keys can consist of the following characters: <tt>0-9a-zA-Z_-.</tt>.
+
+
+== Device profile naming ==
+
+
+The names of device profiles '''must''' adhere to the following naming convention/pattern: <tt>ols.profile-{NAME}.cfg</tt>. Where <tt>{NAME}</tt> can be any desired name. The OLS client will look for all files matching this naming pattern and consider them as device profile. Keep the <tt>{NAME}</tt> short and brief, for example, to a maximum of 10 characters. By convention, the <tt>{NAME}</tt> is equal to the <tt>device.type</tt> key in the device profile itself.
+
+
+== Deployment ==
+
+
+Device profiles are places in <tt>${OLS_HOME}/plugins</tt>. This directory is continuously watched during runtime and any changes to files are processed after a short delay (1 or 2 seconds). This makes it possible to add/remove/update device profiles at runtime without the need of restarting the OLS client.
+
+As a safety measure, device profiles that do not comply to the naming convention or are incomplete are '''not''' deployed.
