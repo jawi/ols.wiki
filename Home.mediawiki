@@ -4,6 +4,7 @@ Welcome to the Open Bench Logic Sniffer client wiki!
 
 These pages will provide some technical background information, as well as user information on the OLS client.
 
+* [[Architecture]], provides some explanation about the architecture of the client;
 * [[Roadmap]], provides the "long term" vision of the client;
 * [[Test charter]], explains the testing charter for future versions of the client;
 * [[OLS data file format]], explains a bit about the format used to store sample data;
