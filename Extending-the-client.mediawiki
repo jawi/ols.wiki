@@ -17,6 +17,7 @@ All extensions are written in Java, and have a few dependencies in order to work
     <artifactId>funky-exporter</artifactId>
     <packaging>bundle</packaging>
     <version>1.0.0</version>
+    
     <dependencies>
         <dependency>
             <groupId>nl.lxtreme.ols</groupId>
@@ -39,6 +40,7 @@ All extensions are written in Java, and have a few dependencies in order to work
             <version>4.2.0</version>
         </dependency>
     </dependencies>
+    
     <build>
         <plugins>
             <plugin>
@@ -56,15 +58,10 @@ All extensions are written in Java, and have a few dependencies in order to work
     </build>
   </project>
 
-There are several "section" in the POM-file (denoted with whitespace), the first one is the project information itself, containing of a name, group identifier, version and so on. The second section is the list of dependencies. Most of the times the four dependencies listed above are enough. The last section is are the build instructions, which instruct Maven how the resulting JAR file should look like. Actually, it instructs how to MANIFEST.MF file of the resulting JAR should look like. While most of this is rather static, special care needs to be taken for the tags ''OLS-Exporter'' and 
-''OLS-ExporterClass''. These are specific to the OLS-client, and are verbatimely written to the MANIFEST.MF file, like:
+There are several "section" in the POM-file (denoted with whitespace), the first one is the project information itself, containing of a name, group identifier, version and so on. The second section is the list of dependencies. Unless you're making something ''really'' spiffy, the four dependencies listed above are enough. The last section is are the build instructions, which instruct Maven how the resulting JAR file should look like. In fact, it instructs how to <tt>MANIFEST.MF</tt> file of the resulting JAR should look like. While most of this is rather "static", special care needs to be taken for the tags <tt>OLS-Exporter</tt> and 
+<tt>OLS-ExporterClass</tt>. These are specific to the OLS-client, and are verbatimly written to the <tt>MANIFEST.MF</tt> file.
 
-  ...
-  OLS-Exporter: 1.0
-  OLS-ExporterClass: nl.lxtreme.ols.export.funky.MyFunkyExporter
-  ...
-
-Upon startup of the OLS-client, the manifests of all JARs are scanned for line starting with "OLS-". If found, it will be regarded as a potential extension point. The lines above tell the OLS-client two things: 
+Upon startup of the OLS-client, the manifests of all JARs are scanned for lines starting with "OLS-". If found, it will be regarded as a potential extension point. The instruction lines above tell the OLS-client two things: 
 # the JAR contains one or more ''exporter'' extensions;
 # the main class of this exporter extension is ''nl.lxtreme.ols.export.funky.MyFunkyExporter''. Note that multiple (exporter) classes can be defined by separating them with comma's, like:
 
@@ -72,4 +69,62 @@ Upon startup of the OLS-client, the manifests of all JARs are scanned for line s
 
 '''NOTE:''' both mentioned lines are needed! If one of them is omitted from the resulting JAR file, it will be considered an invalid extension and the results are not (well) defined!
 
-''TODO: work in progress...''
+For all extension points, interfaces are defined in the <tt>api</tt> project inside the client's source repository. These interfaces are to be implemented by the extensions in order to operate correctly. Extensions that do '''not''' implement these interface(s) will '''not''' operate correctly.
+
+Aside the exporters, as mentioned before, the following types of extensions, each working in a similar fashion as the exporters mentioned above:
+
+# <tt>OLS-Tool</tt> & <tt>OLS-ToolClass</tt>, for providing additional protocol decoders, or other tools that work upon acquisition results;
+# <tt>OLS-Device</tt> & <tt>OLS-DeviceClass</tt>, for providing (non SUMP-compatible) devices that can provide acquisition results.
+
+
+=== Exporters ===
+
+
+Exporters provide functionality to "export" acquisition results to external files, such as images, or data formats supported by other tooling. Exporters are supposed to inherit from the interface <tt>nl.lxtreme.ols.api.data.export.Exporter</tt>, and provides the following three methods:
+
+# <tt>export</tt>, which is called to perform the "real" export. It is given the current acquisition results, and an output stream to write the results to;
+# <tt>getFilenameExtensions</tt>, which returns an array of the possible extensions for the export file name. The first item of the returned array is considered the "preferred" extension of the file name;
+# <tt>getName</tt>, which returns a symbolic name for the exporter, used for displaying purposes in the client, such as the menu item.
+
+
+For more information about the details on these methods, see the JavaDoc of the <tt>Exporter</tt> interface. An example implementation can be found in the <tt>exporter.image</tt> project in the source repository.
+
+
+=== Devices ===
+
+
+Devices provide acquisition results from external or internal data sources, such as the LogicSniffer hardware. Devices are supposed to inherit from the interface <tt>nl.lxtreme.ols.api.devices.DeviceController</tt>, and provides the following methods:
+
+# <tt>cancel</tt>, which is called if the device is currently capturing and the user wants to cancel (or abort) this acquisition;
+# <tt>captureData</tt>, which is called to actually capture the data from the data source. Note that this method can ''block'' the user interface if not started in a separate thread!
+# <tt>getName</tt>, which returns a symbolic name for the device, used for displaying purposes in the client, such as the menu item;
+# <tt>isCapturing</tt>, provides a status callback whether or not the device is currently used to capture data;
+# <tt>isSetup</tt>, provides a status callback whether or not the device is set up properly and can be used to recapture data;
+# <tt>setupCapture</tt>, which is called when the device is ''not'' set up, or when the user chooses to set up the device again. This method can display a dialog to allow the user to change the settings and/or configuration of the device.
+
+
+For more information about the details on these methods, see the JavaDoc of the <tt>DeviceController</tt> interface. An example implementation can be found in the <tt>device.generic</tt> (easy) or <tt>device.logicsniffer</tt> (difficult!) projects in the source repository.
+
+
+=== Tools ===
+
+
+Tools provide work on earlier obtained acquisition results and can provide additional information on the captured data, such as protocol information, or timing information. Tools are supposed to inherit from the interface <tt>nl.lxtreme.ols.api.tools.Tool</tt> and provides the following three methods:
+
+# <tt>getCategory</tt> which is used to determine the "category" of a tool. There are three categories defined: <tt>DECODER</tt>, <tt>MEASURE</tt> and <tt>OTHER</tt>. It is used to categorize tools;
+# <tt>getName</tt>, which returns a symbolic name for the tool, used for displaying purposes in the client, such as the menu item;
+# <tt>process</tt>, which processes the current acquisition results and decodes or measures its contents. Note that this method can ''block'' the user interface if not started in a separate thread!
+
+
+For convenience of developing tools, there are several "base"/"stub" implementations provides in the <tt>tool.base</tt> project in the client's source repository. For example, to create a asynchronous processing tool, one should inherit from the class <tt>nl.lxtreme.ols.tool.base.BaseAsyncTool</tt> and implement the abstract methods accordingly. 
+
+For more information about the details on these methods, see the JavaDoc of the <tt>Tool</tt> interface, and the interfaces/classes in the <tt>tool.base</tt> project. An example implementation can be found in the <tt>tool.i2c</tt> or <tt>tool.measure</tt> projects in the source repository.
+
+
+== Implementation hints ==
+
+
+* If you want to develop an extension that looks similar to an existing extension, you can simply copy the code of the existing extension and modify it to match your needs. As long as you ensure the naming is ''unique'', it will be picked up and regarded as unique plugin;
+* When developing your extension, log as many as possible. The current convention for logging is the JDK Log implementation. It is an easy API and provide enough flexibility to log at various detail levels;
+* If possible, unit test your code with existing data files providing capture results. It allows you to easy determine whether certain changes improve or degrade your extension's implementation.
+
