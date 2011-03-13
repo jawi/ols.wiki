@@ -38,12 +38,14 @@ The following points of interest are to be considered:
 === Acquisition tests ===
 
 
-These tests are to verify whether the "core" of the OLS client, the acquisition of signals, works correctly. The following points of interest are to be considered:
+These tests are to verify whether the "core" of the OLS client, the acquisition of signals, works correctly. These tests should '''preferably''' be performed with actual hardware devices! The following points of interest are to be considered:
 
-* Does the capture dialog show the correct port(s), or can the desired port to be added manually?
+* Does the capture dialog show the correct port(s), or can the desired port to be entered manually?
 * Does a basic capture with the desired port work? Are the results of this capture as expected?
 * Are other capturing settings taken into consideration? Are the results of these captures as expected?
-* Do the device profiles work for the desired device (provided the device is present)?
+* Do the device profiles work for the desired device (provided the device hardware is present)?
+* Does the acquisition complete within expected time bounds, i.e., given the capture speed and sample count, does the acquisition complete within <tt>sample count / capture speed</tt>? Does this work with and without any signal sources attached to the channels?
+* Are the various channel groups taken into consideration with the acquisition. For example, if capturing ''only'' channel group 1, does only that group appear in the capture results?
 
 
 === Tooling tests ===
@@ -61,7 +63,8 @@ There are several plugins that provide additional tooling, such as protocol deco
 
 These tests are to verify whether the UI and (basic) usability aspects work for the OLS client. These tests are ''very'' platform specific and involve the following areas of interest:
 
-* Do the basic shortcut keys work for the target platform (CTRL+W to close a dialog, Escape to cancel a dialog, and so on);
+* Do the basic shortcut keys work for the target platform (CMD+W/CTRL+W/Escape to cancel/close a dialog, CMD+Q/CTRL+Q to quit the client, and so on);
+* Do the shortcut keys/accelerator keys as shown in the menu bars work?
 * Do other platform specific usability features that are available work as expected?
 * Are user settings retained after closing the client?
 
