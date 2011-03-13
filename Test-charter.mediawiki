@@ -53,9 +53,11 @@ These tests are to verify whether the "core" of the OLS client, the acquisition 
 
 There are several plugins that provide additional tooling, such as protocol decoders, exporting functionality and so on. Most of these plugins are also covered by automatic tests (JUnit), providing some insights on their expected behaviour.  The following points of interest are to be considered:
 
-* Does the protocol decoder/exporter/... start properly?
+* Does the protocol decoder/exporter/... start properly, showing its configuration dialog?
 * Are its settings retained after closing any of its dialogs?
-* (''optional'') is the result of the protocol decoder/exporter/... as expected?
+* Are the results of the protocol decoder/exporter/... as expected? Also with "real" sample data?
+* If supported, does the decoder tool's export functionality work as expected?
+* If supported, does the decoder tool's annotations appear in the signal dialog?
 
 
 === User interface/usability tests ===
