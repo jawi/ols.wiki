@@ -29,7 +29,7 @@ It should be possible to read the contents of device profiles on different platf
 
   my-key = my 0.02\u00A2...
 
-which will assign the value "my 0.02c..." where the 'c' is the cent sign to "my-key".
+which will assign the value "my 0.02¢..." ('¢' is the cent sign) to "my-key".
 
 
 == Device profile naming ==
