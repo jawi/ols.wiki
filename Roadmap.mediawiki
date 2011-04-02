@@ -20,10 +20,14 @@ The 0.9 release is mainly focusing on adding additional functionality, such as d
 * Support for 200MHz captures will be tested and fixed, if needed;
 * Replace RXTX library by NrJavaSerial fork, as it appears to be fixing several long standing bugs;
 * All decoder tools have a suitable testsuite to keep an eye on regression;
+* Prepare the client for "real time" acquisitions;
 * ...
 
 === Version 0.9.6..0.9.8 ===
 
+* Improve the new signal display component;
+* Add support for "real time" acquisitions;
+* If needed, provide more hooks for creating a sort of "Swiss Army Knive" tool;
 * ...
 
 === Version 0.9.9 ===
