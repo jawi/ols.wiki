@@ -21,13 +21,15 @@ The 0.9 release is mainly focusing on adding additional functionality, such as d
 * Replace RXTX library by NrJavaSerial fork, as it appears to be fixing several long standing bugs;
 * All decoder tools have a suitable testsuite to keep an eye on regression;
 * Prepare the client for "real time" acquisitions;
+* Prepare the client to support "advanced"/HP16550 triggers;
 * ...
 
 === Version 0.9.6..0.9.8 ===
 
 * Improve the new signal display component;
-* Add support for "real time" acquisitions;
 * If needed, provide more hooks for creating a sort of "Swiss Army Knive" tool;
+* Finalize the "advanced"/HP16550 trigger support;
+* Finalize the "real time" acquisitions;
 * ...
 
 === Version 0.9.9 ===
@@ -46,8 +48,6 @@ Will start as a stabilized version of the 0.9.9 release. The focus of the 1.0 re
 
 === Version 1.0+ ===
 
-* Provide additional support for the extended HP16550 trigger functionality as present in IED/dogsbody's firmware. This requires an overhaul of the existing configuration dialog;
-* Provide support for continuous sampling modes;
 * Provide better installation and upgrade functionality.
 
 == Future versions ==
