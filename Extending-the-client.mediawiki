@@ -1,6 +1,8 @@
 == Extension points ==
 
+
 The OLS client is extensible at several points. The following extension types are defined:
+# menus, allowing you to add new menus to the general menu bar in the client;
 # devices, denoting physical devices the OLS client can talk to;
 # tools, denoting tools that perform certain actions on sample data;
 # exporters, denoting functionality to export sample data to a certain format, such as images;
@@ -22,22 +24,41 @@ All extensions are written in Java, and have a few dependencies in order to work
         <dependency>
             <groupId>nl.lxtreme.ols</groupId>
             <artifactId>api</artifactId>
-            <version>1.0.3</version>
+            <version>1.0.4</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>nl.lxtreme.ols</groupId>
             <artifactId>util</artifactId>
             <version>1.0.5</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.osgi</groupId>
             <artifactId>org.osgi.core</artifactId>
             <version>4.2.0</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.osgi</groupId>
             <artifactId>org.osgi.compendium</artifactId>
             <version>4.2.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>nl.lxtreme.ols</groupId>
+            <artifactId>test.util</artifactId>
+            <version>1.0.0</version>
+            <type>jar</type>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.8.2</version>
+            <type>jar</type>
+            <scope>test</scope>
         </dependency>
     </dependencies>
     
@@ -58,14 +79,11 @@ All extensions are written in Java, and have a few dependencies in order to work
     </build>
   </project>
 
-There are several "section" in the POM-file (denoted with whitespace), the first one is the project information itself, containing of a name, group identifier, version and so on. The second section is the list of dependencies. Unless you're making something ''really'' spiffy, the four dependencies listed above are enough. The last section is are the build instructions, which instruct Maven how the resulting JAR file should look like. In fact, it instructs how to <tt>MANIFEST.MF</tt> file of the resulting JAR should look like. While most of this is rather "static", special care needs to be taken for the tags <tt>OLS-Exporter</tt> and 
-<tt>OLS-ExporterClass</tt>. These are specific to the OLS-client, and are verbatimly written to the <tt>MANIFEST.MF</tt> file.
+There are several "section" in the POM-file (denoted with empty lines), the first one is the project information itself, containing of a name, group identifier, version and so on. The second section is the list of dependencies. Unless you're making something ''really'' spiffy, the dependencies listed above are enough. The last section is are the build instructions, which instruct Maven how the resulting JAR file should look like. In fact, it instructs how to <tt>MANIFEST.MF</tt> file of the resulting JAR should look like. While most of this is rather "static", special care needs to be taken for the tags inside the <tt>instructions</tt> container (the <tt>OLS-Exporter</tt> and <tt>OLS-ExporterClass</tt>). These are '''specific''' to the OLS-client, and are verbatimly written to the <tt>MANIFEST.MF</tt> file.
 
-Upon startup of the OLS-client, the manifests of all JARs are scanned for lines starting with "OLS-". If found, it will be regarded as a potential extension point. The instruction lines above tell the OLS-client two things: 
+Upon startup of the OLS-client, the manifests of all JARs are scanned for lines starting with "<tt>OLS-</tt>". If found, it will be regarded as a potential extension point. These instruction lines above tell the OLS-client two things: 
 # the JAR contains one or more ''exporter'' extensions;
-# the main class of this exporter extension is ''nl.lxtreme.ols.export.funky.MyFunkyExporter''. Note that multiple (exporter) classes can be defined by separating them with comma's, like:
-
-  OLS-ExporterClass: my.first.package.MyExporter1, my.other.package2.MyExporter2 
+# the main class of this exporter extension is ''<tt>nl.lxtreme.ols.export.funky.MyFunkyExporter</tt>''.
 
 '''NOTE:''' both mentioned lines are needed! If one of them is omitted from the resulting JAR file, it will be considered an invalid extension and the results are not (well) defined!
 
@@ -73,8 +91,9 @@ For all extension points, interfaces are defined in the <tt>api</tt> project ins
 
 Aside the exporters, as mentioned before, the following types of extensions, each working in a similar fashion as the exporters mentioned above:
 
-# <tt>OLS-Tool</tt> & <tt>OLS-ToolClass</tt>, for providing additional protocol decoders, or other tools that work upon acquisition results;
-# <tt>OLS-Device</tt> & <tt>OLS-DeviceClass</tt>, for providing (non SUMP-compatible) devices that can provide acquisition results.
+# <tt>OLS-Tool</tt> and <tt>OLS-ToolClass</tt>, for providing additional protocol decoders, or other tools that work upon acquisition results;
+# <tt>OLS-Device</tt> and <tt>OLS-DeviceClass</tt>, for providing (non SUMP-compatible) devices that can provide acquisition results;
+# <tt>OLS-ComponentProvider</tt> and <tt>OLS-ComponentProviderClass</tt>, for providing additional UI-components to the client.
 
 
 === Exporters ===
@@ -121,9 +140,22 @@ For convenience of developing tools, there are several "base"/"stub" implementat
 For more information about the details on these methods, see the JavaDoc of the <tt>Tool</tt> interface, and the interfaces/classes in the <tt>tool.base</tt> project. An example implementation can be found in the <tt>tool.i2c</tt> or <tt>tool.measure</tt> projects in the source repository.
 
 
+== ComponentProviders ==
+
+
+Component providers allow for additional UI components to be supplied to the client. Currently, only ''menu''s can be provided through this extension point. Component providers should inherit from the interface <tt>nl.lxtreme.ols.api.ui.ComponentProvider</tt> and implement the following methods:
+
+# <tt>addedToContainer</tt>, which is called ''after'' the provided component is added to its parent container. This method can be used to add event listeners to the parent component or any other component that need to be done in context of the component hierarchy;
+# <tt>getComponent</tt>, which returns the actual component (for now: the <tt>javax.swing.JMenu</tt>) instance. Note that this method is called at least once, and before <tt>addedToContainer</tt> is called. Note that this method is '''not''' a factor method, so implementors should return the ''exactly one'' component instance for succeeding calls to this method;
+# <tt>removedFromContainer</tt>, which is called right ''before'' the provided component is removed from its parent container. This method can be used to remove any event listeners from the parent component (e.g. the inverse operations as is called in the <tt>#addedToContainer</tt>).
+
+For more information about the details on these methods, see the JavaDoc of the <tt>ComponentProvider</tt> interface. A short tutorial on how to write your own component providers can be found in this [ComponentProvider-Tutorial tutorial].
+
+
 == Implementation hints ==
 
 
+* To obtain the OSGi <tt>BundleContext</tt> in your extension point, you should create a method with the signature <tt>init(org.osgi.framework.BundleContext)</tt> in your extension point. The visibility of this method should not matter, but it is good practise to make it ''protected''. When deploying an extension point, this method will be called ''before'' any other methods of the extension point is called. The <tt>BundleContext</tt> passed to the method provides access to the OSGi context in which the extension point was deployed;
 * If you want to develop an extension that looks similar to an existing extension, you can simply copy the code of the existing extension and modify it to match your needs. As long as you ensure the naming is ''unique'', it will be picked up and regarded as unique plugin;
 * When developing your extension, log as many as possible. The current convention for logging is the JDK Log implementation. It is an easy API and provide enough flexibility to log at various detail levels;
 * If possible, unit test your code with existing data files providing capture results. It allows you to easy determine whether certain changes improve or degrade your extension's implementation.
