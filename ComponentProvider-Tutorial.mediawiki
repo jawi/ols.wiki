@@ -1,4 +1,3 @@
-
 == Component Provider tutorial ==
 
 
@@ -194,4 +193,4 @@ If you remove the same JAR-file from the <tt>plugins</tt> folder, the client sho
 
   [4/12/11 1:29:20 PM - INFO  - util.osgi.BundleServiceObserver]: Service (ols.tutorial.HelloWorldMenuProvider) unregistered ...
 
-
+Now, go on and let your creativity flow...
