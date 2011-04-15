@@ -1,0 +1,37 @@
+This page tries to answer some frequently asked questions on the OLS client. See the different categories for more information.
+
+== Frequently Asked Questions ==
+
+=== Software ===
+
+; Your client does not run. It cannot find the classes and/or complaints about incorrect version numbers! 
+: The OLS client is written in and for Java 6. Ensure you have installed the latest Java 6 version on your system. For Windows/Linux, see [http://www.oracle.com/technetwork/java/javase/downloads/index.html this page]; for OSX, see [http://support.apple.com/kb/DL972 this knowledge base item] and [http://support.apple.com/kb/DL971 this knowledge base item], or use your regular Software Update mechanism.
+; I get a warning about RXTX version mismatches!
+: While the message is not really nice, you can consider it harmless. The reason for this message is that the client uses an "unofficial" version of the RXTX library. ''Note: this will be fixed in 0.9.5!''
+; Your client crashes with an OutOfMemoryException on heap space!
+: If you're performing large captures (e.g. with RLE turned on) it can be that the client hasn't enough memory by default to store all samples. For now, you can enlarge the memory settings by adding <tt>-Xmx1024m</tt> to the Java command in the <tt>run.bat</tt>, <tt>run.sh</tt>, or the [http://developer.apple.com/library/mac/#documentation/Java/Reference/Java_InfoplistRef/Articles/JavaDictionaryInfo.plistKeys.html VMOptions option in your Info.plist]. ''Note: As of 0.9.2, these options are added by default!''
+
+=== Hardware ===
+
+; I cannot capture anything; nothing happens (perhaps exceptions in the console)!
+: If you've played with the original SUMP client, you installed the RXTX libraries separately. Try deleting the RXTX libraries from your Java installation as they might interfere with the libraries included with this client.
+; My OLS-device isn't recognized by your client. It does not appear in the list of devices!
+: Try entering the device name of your device (e.g. <tt>/dev/ttyACM0</tt>, <tt>/dev/tty.usbmodemfd142</tt>, or <tt>COM13</tt>) directly as port name. ''Note: in 0.9.5 this will be fixed!''
+; I've got multiple serial devices that go mad when/no longer react after opening the device list!
+: The RXTX library shortly opens and closes each port in its detection routines. Try entering the device name directly as port name.
+; Opening the device list takes a very long time!
+: The RXTX library probes lists of possible devices, for example, on Windows, it tries to open <tt>COM1</tt> through <tt>COM256</tt>(!). Try entring the device name directly as port name instead of selecting it from the drop down.
+
+=== User interface ===
+
+; How can I remove (all) cursors?
+: Removing a cursor is done by opening the context menu, and selecting the cursor again. This will remove the cursor. To remove all cursors, use the "remove all cursors" option from the context menu.
+
+=== Tools ===
+
+; How can I decode only parts of my captured signal(s)?
+: Mark the area you want to decode with cursors 1 and 2; this will cause most decoding tools to decode only that part of your signals.
+; The measurement tool is broken! I've captured a clock signal of a known frequency, but the measurement tool calculates a different frequency!
+: When capturing a clock signal ''asynchronously'', you are introducing a certain "error" in your capture. The sample moment can deviate with a certain time-delta for each captured clock cycle. An example: suppose you are capturing a 16MHz clock signal at 100MHz. A single period would take 6.25 samples (= 100/16). However, since sampling is done discretely, your capture will only have 6 or 7 samples in a single period, resulting in a signal of somewhere between 14.29MHz (= 100/7) and 16.666MHz (= 100/6). Only when capturing a clock source that is an '''exact''' multiple of your sampling frequency (say: 1MHz captured at 100MHz), you can determine the ''exact'' clock frequency. In 0.9.4, the measurement tool will display the 'error' of its measurement.
+; Ok, but how can I verify the frequency of a clock/oscillator more precisely?
+: A logic analyzer is not the best tool to do this. Instead, you should use a frequency counter instead.
