@@ -76,11 +76,11 @@ The <tt>Manifest-Version</tt> item is mandatory and fixed to the value "1.0". Th
 === Putting it together ===
 
 
-The OLS client defines a small API with some common base classes to be used by extension points. All of these classes are needed in order to succesfully compile your code and create a valid extension point out of it. These classes are available in the API-package: an archive named like: <tt>ols-X.Y.Z-api.zip</tt> (where 'X.Y.Z' denote the main version of the used API). This archive provides you with all JAR-files that you might need for your extension point. You need to add those JAR-files to the classpath of your Java compiler in order to succesfully build your extension point. As of Java 6, this can easily be done in the following way (note the wildcard):
+The OLS client defines a [http://ols.lxtreme.nl/index.html#downloads small API] with some common base classes to be used by extension points. All of these classes are needed in order to succesfully compile your code and create a valid extension point out of it. These classes are available in the API-package: an archive named like: <tt>ols-X.Y.Z-api.zip</tt> (where 'X.Y.Z' denote the main version of the used API). This archive provides you with all JAR-files that you might need for your extension point. You need to add those JAR-files to the classpath of your Java compiler in order to succesfully build your extension point. As of Java 6, this can easily be done in the following way (note the wildcard):
 
   javac -cp "/path/to/ols-X.Y.Z/lib/*" ols/tutorial/HelloWorldMenuProvider.java
 
-The API currently consists of the following JAR-files:
+The API (version 0.9.4) currently consists of the following JAR-files:
 
 * api-1.0.4.jar, the main API classes, '''always''' needed to compile your extension point;
 * util-1.0.5.jar, some common utility classes, provided for convenience, ''optionally'' needed;
