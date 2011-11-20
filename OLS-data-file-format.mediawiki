@@ -1,6 +1,6 @@
 == OLS data file format ==
 
-''version 1.3: February 11th, 2011''
+''version 1.4: November 20th, 2011''
 
 
 For storing captured data to files, the OLS uses the data format as used by the original sump client. The format is plain text, and rather easy to parse.
@@ -24,7 +24,7 @@ The following headers are understood by the current client (bold face denotes th
 * <tt>Size</tt>: (integer, '''optional''') defines the absolute number of samples the file contains. If provided, it will be used to check the number of samples in the file. If absent, this check will be omitted and the total number of samples will be used as size instead;
 * <tt>Rate</tt>: (integer, mandatory) defines the original sample rate, in Hertz, at which the data was taken;
 * <tt>Channels</tt>: (integer, mandatory) defines the number of channels in the sample data, should be between <tt>0</tt>..<tt>32</tt> (inclusive);
-* <tt>EnabledChannels</tt>: (integer, optional) defines which channel groups are enabled (unused at the moment);
+* <tt>EnabledChannels</tt>: (integer, optional) defines which channel(group)s are enabled, currently only groups of 8 channels can be enabled/disabled by this value;
 * <tt>Compressed</tt>: (boolean, '''optional''') only for backward compatibility, should always be set to <tt>true</tt>;
 * <tt>AbsoluteLength</tt>: (integer, '''optional''') defines the maximum timestamp in the capture. If omitted, the value of the ''last'' seen sample timestamp plus some padding will be used instead. Can be used together with the sample rate to determine the total capture time;
 * <tt>CursorEnabled</tt>: (boolean, optional) defines whether or not cursors are to be enabled, defaults to <tt>false</tt> (not enabled);
@@ -45,6 +45,6 @@ Sample data are always a single line (similar as headers) consisting of hexadeci
 
 In which the ''&lt;sample number&gt;'' is the '''decimal''' (base<sub>10</sub>) representation of the absolute sample number, and ''&lt;sample value&gt;'' the '''hexadecimal''' (base<sub>16</sub>) representation of the sample value itself.
 
-The ''sample value'' is defined as an unsigned integer (32-bit), ranging from <tt>0x0</tt> to <tt>0x7fffffff</tt> (= 2<sup>31</sup>-1). The ''sample number'' is defined as an unsigned long integer (64-bit), ranging from <tt>0x0</tt> to <tt>0x7fffffffffffffff</tt> (= 2<sup>63</sup>-1).
+The ''sample value'' is defined as a signed integer (32-bit), ranging from <tt>0x0</tt> to <tt>0xffffffff</tt> (= 2<sup>32</sup>-1). Note that the sign-bit of the integer is used store sample data as well! The ''sample number'' is defined as a signed long integer (64-bit), of which the sign-bit is always ''zero'', ranging from <tt>0x0</tt> to <tt>0x7fffffffffffffff</tt> (= 2<sup>63</sup>-1). 
 
 Note that, if defined in the header, the ''Size'' header '''must''' match the total count of sample data.
