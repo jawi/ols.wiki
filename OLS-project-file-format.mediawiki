@@ -1,0 +1,54 @@
+== OLS project file format ==
+
+''version 1.0: November 27th, 2011''
+
+The OLS project functionality was introduced in version 0.9.3 and allows a user to store the capture result and all settings (both explicit and implicit) to disk for later use. The ''main'' difference with the [https://github.com/jawi/ols/wiki/OLS-data-file-format open/save data file] functionality is that the latter only stores the capture result itself and the cursors, trashing other settings, like channel labels, and such.
+
+
+== Project file ==
+
+The client stores a project file by default with the extension <tt>.olp</tt>. Actually, it is a ZIP-file with a predefined file structure containing the following files:
+
+* <tt>ols.project</tt>, the project "marker" file;
+* <tt>data.ols</tt>, the last acquisition result;
+* <tt>channel.labels</tt>, the file containing the channel labels;
+* <tt>settings/*</tt>, the individual settings of dialogs.
+
+Unless explicitly noted otherwise, all text files are '''UTF8'''-encoded ''without'' BOM.
+
+A project file is considered valid, when it at least contains one of the mentioned files. However, this is subject to change, and later versions might require a larger set of files. Therefore, implementations wishing to implement the OLS project file format are advised to ''always'' include a project marker file.
+
+=== Project marker file ===
+
+This is a text file providing some metadata, such as the project name, the client-version that stored it and the date (as epoch timestamp) on which it was stored. An example of a project marker file:
+
+  test project
+  0.9.5-b2
+  1322387297384
+
+Note that each item is placed on a new line, and ends with a newline character (= <tt>\r</tt> and/or <tt>\n</tt>).
+
+=== Last acquisition result ===
+
+The last acquisition result is stored as "plain data file", see [https://github.com/jawi/ols/wiki/OLS-data-file-format this page] for details on its format.
+
+=== Channel labels ===
+
+This is a text file similar as to the marker file, containing the channel label for each channel. If set, channel labels are ''always'' non-empty strings. If no explicit label is set for a channel it is stored as an empty string ("") in this file. The file contains up to 32 lines, with the label for each channel. An example of a channel labels file (the double quotes are added for readability):
+
+  my channel 1
+  my channel 2
+  ""
+  ""
+  TxD
+  RxD
+  ""
+  ""
+  ...
+  my channel 32
+
+Note that each item is placed on a new line, and ends with a newline character (= <tt>\r</tt> and/or <tt>\n</tt>).
+
+=== Setting files ===
+
+These file represent the settings made in dialogs. They are stored as "plain" Java properties files, of which the details can be found [http://docs.oracle.com/javase/6/docs/api/java/util/Properties.html#load(java.io.Reader) on this page].
