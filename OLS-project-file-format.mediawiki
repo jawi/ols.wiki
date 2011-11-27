@@ -22,9 +22,9 @@ A project file is considered valid, when it at least contains one of the mention
 
 This is a text file providing some metadata, such as the project name, the client-version that stored it and the date (as epoch timestamp) on which it was stored. An example of a project marker file:
 
-  test project
-  0.9.5-b2
-  1322387297384
+  test project \\
+  0.9.5-b2 \\
+  1322387297384 \\
 
 Note that each item is placed on a new line, and ends with a newline character (= <tt>\r</tt> and/or <tt>\n</tt>).
 
