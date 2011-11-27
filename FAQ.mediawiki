@@ -1,8 +1,6 @@
 This page tries to answer some frequently asked questions on the OLS client. See the different categories for more information.
 
-== Frequently Asked Questions ==
-
-=== Software ===
+== Software ==
 
 ; Your client does not run. It cannot find the classes and/or complaints about incorrect version numbers! 
 : The OLS client is written in and for Java 6 or 7. Ensure you have installed the latest Java version (currently 7) on your system. For Windows/Linux, see [http://www.oracle.com/technetwork/java/javase/downloads/index.html this page]; for OSX, see [http://support.apple.com/kb/DL972 this knowledge base item] and [http://support.apple.com/kb/DL971 this knowledge base item], or use your regular Software Update mechanism.
@@ -24,7 +22,7 @@ This page tries to answer some frequently asked questions on the OLS client. See
 ** <tt>&lt;root&gt;\Documents and Settings\&lt;username&gt;\nl.lxtreme.ols.client.properties</tt>.
 
 
-=== Hardware ===
+== Hardware ==
 
 ; I cannot capture anything; nothing happens (perhaps exceptions in the console)!
 : If you've played with the original SUMP client, you installed the RXTX libraries separately. Try deleting the RXTX libraries from your Java installation as they might interfere with the libraries included with this client.
@@ -35,15 +33,18 @@ This page tries to answer some frequently asked questions on the OLS client. See
 ; Opening the device list takes a very long time!
 : The RXTX library probes lists of possible devices, for example, on Windows, it tries to open <tt>COM1</tt> through <tt>COM256</tt>(!). Try entring the device name directly as port name instead of selecting it from the drop down.
 
-=== User interface ===
+== User interface ==
 
 ; How can I remove (all) cursors?
 : Removing a cursor is done by opening the context menu, and selecting the cursor again. This will remove the cursor. To remove all cursors, use the "remove all cursors" option from the context menu.
-
 ; How can I remove annotations from the tools I've run?
 : Removing the annotations is done by choosing the "Remove annotations" from the "Diagram" menu.
+; Not all channel groups are shown in my acquisition result!
+: Check whether all desired channel groups are enabled the "Diagram mode settings" (see "Diagram" menu).
+; Why are there two ways of selecting channel groups, one in the "Diagram mode settings" and one in the acquisition settings?
+: The first denotes how the acquisition results should be ''displayed'', that is, with or without the byte value and/or scope. The chosen channel groups in the acquisition settings denotes ''how much data'' is acquired from the device.
 
-=== Tools ===
+== Tools ==
 
 ; How can I decode only parts of my captured signal(s)?
 : Mark the area you want to decode with cursors 1 and 2; this will cause most decoding tools to decode only that part of your signals.
