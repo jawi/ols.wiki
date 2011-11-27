@@ -22,9 +22,9 @@ A project file is considered valid, when it at least contains one of the mention
 
 This is a text file providing some metadata, such as the project name, the client-version that stored it and the date (as epoch timestamp) on which it was stored. An example of a project marker file:
 
-  test project<br>
-  0.9.5-b2<br>
-  1322387297384<br>
+  test project \n
+  0.9.5-b2 \n
+  1322387297384 \n
 
 Note that each item is placed on a new line, and ends with a newline character (= <tt>\r</tt> and/or <tt>\n</tt>).
 
@@ -36,16 +36,16 @@ The last acquisition result is stored as "plain data file", see [https://github.
 
 This is a text file similar as to the marker file, containing the channel label for each channel. If set, channel labels are ''always'' non-empty strings. If no explicit label is set for a channel it is stored as an empty string ("") in this file. The file contains up to 32 lines, with the label for each channel. An example of a channel labels file (the double quotes are added for readability):
 
-  my channel 1
-  my channel 2
-  ""
-  ""
-  TxD
-  RxD
-  ""
-  ""
-  ...
-  my channel 32
+  my channel 1 \n
+  my channel 2 \n
+  "" \n
+  "" \n
+  TxD \n
+  RxD \n
+  "" \n
+  "" \n
+  ... \n
+  my channel 32 \n
 
 Note that each item is placed on a new line, and ends with a newline character (= <tt>\r</tt> and/or <tt>\n</tt>).
 
