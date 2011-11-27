@@ -20,6 +20,7 @@ This page tries to answer some frequently asked questions on the OLS client. See
 ** <tt>%LOCALAPPDATA%\nl.lxtreme.ols.client.properties</tt>, or 
 ** <tt>%APPDATA%\nl.lxtreme.ols.client.properties</tt>, or
 ** <tt>&lt;root&gt;\Documents and Settings\&lt;username&gt;\nl.lxtreme.ols.client.properties</tt>.
+
 ; Can I just remove these implicit user settings file?
 : Yes, this is possible. The client does not depend on its contents. Be aware that it will recreate this file each time you end the client.
 
