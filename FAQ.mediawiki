@@ -12,6 +12,8 @@ This page tries to answer some frequently asked questions on the OLS client. See
 : If you're performing large captures (e.g. with RLE turned on) it can be that the client hasn't enough memory by default to store all samples. For now, you can enlarge the memory settings by adding <tt>-Xmx1024m</tt> to the Java command in the <tt>run.bat</tt>, <tt>run.sh</tt>, or the [http://developer.apple.com/library/mac/#documentation/Java/Reference/Java_InfoplistRef/Articles/JavaDictionaryInfo.plistKeys.html VMOptions option in your Info.plist]. ''Note: As of 0.9.2, these options are added by default!''
 ; Does your client store the settings I made between sessions?
 : Yes it does! All settings made in dialogs are saved between sessions.
+; Can I just remove these implicit user settings file?
+: Yes, this is possible. The client does not depend on its contents. Be aware that it will recreate this file each time you end the client.
 ; Where can I find these implicit user settings? Where do you store them?
 : It depends on your host platform:
 * On Mac OS, they are stored in <tt>~/Library/Preferences/nl.lxtreme.ols.client.Application</tt>;
@@ -21,8 +23,6 @@ This page tries to answer some frequently asked questions on the OLS client. See
 ** <tt>%APPDATA%\nl.lxtreme.ols.client.properties</tt>, or
 ** <tt>&lt;root&gt;\Documents and Settings\&lt;username&gt;\nl.lxtreme.ols.client.properties</tt>.
 
-; Can I just remove these implicit user settings file?
-: Yes, this is possible. The client does not depend on its contents. Be aware that it will recreate this file each time you end the client.
 
 === Hardware ===
 
