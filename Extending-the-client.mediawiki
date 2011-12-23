@@ -112,13 +112,13 @@ For more information about the details on these methods, see the JavaDoc of the 
 === Devices ===
 
 
-Devices provide acquisition results from external or internal data sources, such as the LogicSniffer hardware. Devices are supposed to inherit from the interface <tt>nl.lxtreme.ols.api.devices.DeviceController</tt>, and provides the following methods:
+Devices provide acquisition results from external or internal data sources, such as the LogicSniffer hardware. Devices are supposed to inherit from the interface <tt>nl.lxtreme.ols.api.devices.Device</tt> (prior to 0.9.5 this was <tt>nl.lxtreme.ols.api.devices.DeviceController</tt>), and provides the following methods:
 
-# <tt>cancel</tt>, which is called if the device is currently capturing and the user wants to cancel (or abort) this acquisition;
-# <tt>captureData</tt>, which is called to actually capture the data from the data source. Note that this method can ''block'' the user interface if not started in a separate thread!
-# <tt>getName</tt>, which returns a symbolic name for the device, used for displaying purposes in the client, such as the menu item;
-# <tt>isCapturing</tt>, provides a status callback whether or not the device is currently used to capture data;
-# <tt>isSetup</tt>, provides a status callback whether or not the device is set up properly and can be used to recapture data;
+# <tt>createAcquisitionTask</tt>, which is called when an acquisition is to be started. This method should return a <tt>nl.lxtreme.ols.api.devices.AcquisitionTask</tt> implementation that is capable of performing the acquisition;
+# <tt>createCancelTask</tt>, which is called if the device is acquiring data and the user wants to cancel (or abort) it. This method should return an <tt>nl.lxtreme.ols.api.devices.CancelTask</tt> implementation that is capable of performing the cancel. This method may also return <tt>null</tt> in which case the acquisition is aborted by terminating the ongoing <tt>AcquisitionTask</tt>;
+# <tt>close</tt>, which is called after an acquisition is done or cancelled. It allows the device to be set in a proper (default) state and release all resources that were needed during the acquisition;
+# <tt>getName</tt>, which returns a symbolic name for the device, used for displaying purposes in the client, such as the menu item in the user interface;
+# <tt>isSetup</tt>, provides a status callback whether or not the device is set up properly and can be used directly to recapture data;
 # <tt>setupCapture</tt>, which is called when the device is ''not'' set up, or when the user chooses to set up the device again. This method can display a dialog to allow the user to change the settings and/or configuration of the device.
 
 
@@ -128,14 +128,15 @@ For more information about the details on these methods, see the JavaDoc of the 
 === Tools ===
 
 
-Tools provide work on earlier obtained acquisition results and can provide additional information on the captured data, such as protocol information, or timing information. Tools are supposed to inherit from the interface <tt>nl.lxtreme.ols.api.tools.Tool</tt> and provides the following three methods:
+Tools can do "stuff" on earlier obtained acquisition results, for example, to provide additional information on the captured data (such as protocol information, or timing information). Tools are supposed to inherit from the <tt>nl.lxtreme.ols.api.tools.Tool</tt> interface and provides the following three methods:
 
+# <tt>createToolTask</tt>, which creates a worker to perform the actual task of the implementing tool. This method should return an implementation of <tt>nl.lxtreme.ols.api.tools.ToolTask</tt>. Information about the current context is provided to the method by means of the <tt>ToolContext</tt> class;
 # <tt>getCategory</tt> which is used to determine the "category" of a tool. There are three categories defined: <tt>DECODER</tt>, <tt>MEASURE</tt> and <tt>OTHER</tt>. It is used to categorize tools;
 # <tt>getName</tt>, which returns a symbolic name for the tool, used for displaying purposes in the client, such as the menu item;
-# <tt>process</tt>, which processes the current acquisition results and decodes or measures its contents. Note that this method can ''block'' the user interface if not started in a separate thread!
+# <tt>invoke</tt>, which is called by the user interface to let the tool do its job. As it is called by the user interface, the tool can present the user some configuration option ''prior'' to starting the actual job.
 
 
-For convenience of developing tools, there are several "base"/"stub" implementations provides in the <tt>tool.base</tt> project in the client's source repository. For example, to create a asynchronous processing tool, one should inherit from the class <tt>nl.lxtreme.ols.tool.base.BaseAsyncTool</tt> and implement the abstract methods accordingly. 
+To simplify the development of custom tools, a small API is created in the <tt>tool.base</tt> project. This project provides a base implementation for dialogs (<tt>nl.lxtreme.ols.tool.base.BaseToolDialog</tt>) that tools can derive from. Additionally, some common used UI-elements, such as close/export/run-buttons, can easily be created by using the <tt>ToolUtils</tt> helper class.
 
 For more information about the details on these methods, see the JavaDoc of the <tt>Tool</tt> interface, and the interfaces/classes in the <tt>tool.base</tt> project. An example implementation can be found in the <tt>tool.i2c</tt> or <tt>tool.measure</tt> projects in the source repository.
 
@@ -149,13 +150,14 @@ Component providers allow for additional UI components to be supplied to the cli
 # <tt>getComponent</tt>, which returns the actual component (for now: the <tt>javax.swing.JMenu</tt>) instance. Note that this method is called at least once, and before <tt>addedToContainer</tt> is called. Note that this method is '''not''' a factor method, so implementors should return the ''exactly one'' component instance for succeeding calls to this method;
 # <tt>removedFromContainer</tt>, which is called right ''before'' the provided component is removed from its parent container. This method can be used to remove any event listeners from the parent component (e.g. the inverse operations as is called in the <tt>#addedToContainer</tt>).
 
+
 For more information about the details on these methods, see the JavaDoc of the <tt>ComponentProvider</tt> interface. A short tutorial on how to write your own component providers can be found in this [ComponentProvider-Tutorial tutorial].
 
 
 == Implementation hints ==
 
 
-* To obtain the OSGi <tt>BundleContext</tt> in your extension point, you should create a method with the signature <tt>init(org.osgi.framework.BundleContext)</tt> in your extension point. The visibility of this method should not matter, but it is good practise to make it ''protected''. When deploying an extension point, this method will be called ''before'' any other methods of the extension point is called. The <tt>BundleContext</tt> passed to the method provides access to the OSGi context in which the extension point was deployed;
+* To obtain the OSGi <tt>BundleContext</tt> in your extension point, you should create a method with the signature <tt>init(org.osgi.framework.BundleContext)</tt> in your extension point. The visibility of this method does not matter, but it is good practise to make it ''protected''. When deploying an extension point, this method will be called ''before'' any other methods of the extension point is called. The <tt>BundleContext</tt> passed to the method provides access to the OSGi context in which the extension point was deployed. You need a <tt>BundleContext</tt> to interact with the OSGi framework, for example, to obtain additional services;
 * If you want to develop an extension that looks similar to an existing extension, you can simply copy the code of the existing extension and modify it to match your needs. As long as you ensure the naming is ''unique'', it will be picked up and regarded as unique plugin;
 * When developing your extension, log as many as possible. The current convention for logging is the JDK Log implementation. It is an easy API and provide enough flexibility to log at various detail levels;
 * If possible, unit test your code with existing data files providing capture results. It allows you to easy determine whether certain changes improve or degrade your extension's implementation.
