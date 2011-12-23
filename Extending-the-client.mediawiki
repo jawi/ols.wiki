@@ -130,13 +130,17 @@ For more information about the details on these methods, see the JavaDoc of the 
 
 Tools can do "stuff" on earlier obtained acquisition results, for example, to provide additional information on the captured data (such as protocol information, or timing information). Tools are supposed to inherit from the <tt>nl.lxtreme.ols.api.tools.Tool</tt> interface and provides the following three methods:
 
-# <tt>createToolTask</tt>, which creates a worker to perform the actual task of the implementing tool. This method should return an implementation of <tt>nl.lxtreme.ols.api.tools.ToolTask</tt>. Information about the current context is provided to the method by means of the <tt>ToolContext</tt> class;
+# <tt>createToolTask</tt>, which creates a worker to perform the actual task of the implementing tool. This method should return an implementation of <tt>nl.lxtreme.ols.api.tools.ToolTask</tt>. Information about the current context is provided to the method by means of the <tt>ToolContext</tt> class. Two additional "callbacks" are provided as well, the <tt>ToolProgressListener</tt> allows you to report the current progress of the tool, and <tt>AnnotationListener</tt> allows you to publish new annotations to the sample data;
 # <tt>getCategory</tt> which is used to determine the "category" of a tool. There are three categories defined: <tt>DECODER</tt>, <tt>MEASURE</tt> and <tt>OTHER</tt>. It is used to categorize tools;
 # <tt>getName</tt>, which returns a symbolic name for the tool, used for displaying purposes in the client, such as the menu item;
 # <tt>invoke</tt>, which is called by the user interface to let the tool do its job. As it is called by the user interface, the tool can present the user some configuration option ''prior'' to starting the actual job.
 
 
-To simplify the development of custom tools, a small API is created in the <tt>tool.base</tt> project. This project provides a base implementation for dialogs (<tt>nl.lxtreme.ols.tool.base.BaseToolDialog</tt>) that tools can derive from. Additionally, some common used UI-elements, such as close/export/run-buttons, can easily be created by using the <tt>ToolUtils</tt> helper class.
+To simplify the development of custom tools, a small API is created in the <tt>tool.base</tt> project. This project provides a base implementation for dialogs (<tt>nl.lxtreme.ols.tool.base.BaseToolDialog</tt>) that tools can derive from. It hides most (if not all) of the complexity of OSGi, allowing you to simply write plain Java code for your tool. Additionally, some common used UI-elements, such as close/export/run-buttons, can easily be created by using the <tt>ToolUtils</tt> helper class.
+
+An additional advantage to using the <tt>tool.base</tt> project is that it provides two default annotations that you can use in your tool: <tt>ChannelLabelAnnotation</tt> and <tt>SampleDataAnnotation</tt>. The first allows you to set a channel label to something meaningful, while the latter provides you the ability to add an annotation to the sample data. Along with the <tt>AnnotationListener</tt> adding an annotation is very easy:
+
+   this.annotationListener.onAnnotation( new SampleDataAnnotation( channelIdx, startSample, endSample, "My Annotation" ) );
 
 For more information about the details on these methods, see the JavaDoc of the <tt>Tool</tt> interface, and the interfaces/classes in the <tt>tool.base</tt> project. An example implementation can be found in the <tt>tool.i2c</tt> or <tt>tool.measure</tt> projects in the source repository.
 
@@ -157,7 +161,7 @@ For more information about the details on these methods, see the JavaDoc of the 
 == Implementation hints ==
 
 
-* To obtain the OSGi <tt>BundleContext</tt> in your extension point, you should create a method with the signature <tt>init(org.osgi.framework.BundleContext)</tt> in your extension point. The visibility of this method does not matter, but it is good practise to make it ''protected''. When deploying an extension point, this method will be called ''before'' any other methods of the extension point is called. The <tt>BundleContext</tt> passed to the method provides access to the OSGi context in which the extension point was deployed. You need a <tt>BundleContext</tt> to interact with the OSGi framework, for example, to obtain additional services;
+* To obtain the OSGi <tt>BundleContext</tt> in your extension point, you should create a method with the signature <tt>init(org.osgi.framework.BundleContext)</tt> in your extension point. The visibility of this method does not matter, but it is good practise to make it ''protected''. When deploying an extension point, this method will be called ''before'' any other methods of the extension point is called. The <tt>BundleContext</tt> passed to the method provides access to the OSGi context in which the extension point was deployed. You need a <tt>BundleContext</tt> to interact with the OSGi framework, for example, to obtain additional services. Note that for writing tools, you can simply use the <tt>BaseToolDialog</tt> instead;
 * If you want to develop an extension that looks similar to an existing extension, you can simply copy the code of the existing extension and modify it to match your needs. As long as you ensure the naming is ''unique'', it will be picked up and regarded as unique plugin;
 * When developing your extension, log as many as possible. The current convention for logging is the JDK Log implementation. It is an easy API and provide enough flexibility to log at various detail levels;
 * If possible, unit test your code with existing data files providing capture results. It allows you to easy determine whether certain changes improve or degrade your extension's implementation.
