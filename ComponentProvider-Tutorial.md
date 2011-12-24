@@ -1,21 +1,21 @@
-== Component Provider tutorial ==
+# Component Provider tutorial
 
 
-This tutorial will explain all necessary steps on how to implement your own menu for the OLS client. It will describe how to add a ''Hello World'' menu, with a ''say it'' menu item to the main menu bar of the OLS client. Upon clicking the ''say it'' menu item, a friendly message will be shown inside a dialog. 
+This tutorial will explain all necessary steps on how to implement your own menu for the OLS client. It will describe how to add a _Hello World_ menu, with a _say it_ menu item to the main menu bar of the OLS client. Upon clicking the _say it_ menu item, an obvious, but friendly message will be shown inside a dialog. 
 
-The intended audience of this tutorial are people with basic knowledge about Java (i.e.: you know how to create a class and have a basic understanding of the language itself). The level of this tutorial is '''beginner'''.
+The intended audience of this tutorial are people with basic knowledge about Java (i.e.: you know how to create a class and have a basic understanding of the language itself). The level of this tutorial is **beginner**.
 
-Last modified on April 12th, 2011. Status: ''work in progress''.
+_Last modified on December 24th, 2011. Status: **work in progress**_.
 
 
-=== The ComponentProvider ===
+## The ComponentProvider
 
-The main part of this tutorial will be the implementation of the <tt>nl.lxtreme.ols.api.ui.ComponentProvider</tt> interface. Implementations of this interface are supposed to keep a reference to the provided component, and return this ''same'' component during the lifetime of the implementation.
+The main part of this tutorial will be the implementation of the `nl.lxtreme.ols.api.ui.ComponentProvider` interface. Implementations of this interface are supposed to keep a reference to the provided component, and return this _same_ component during the lifetime of the implementation.
 
-As mentioned, this tutorial is about implementing a ''Hello World'' menu, with a ''say it'' menu item. So, lets present our (simple) <tt>ComponentProvider</tt> instance:
-
+As mentioned, this tutorial is about implementing a _Hello World_ menu, with a _say it_ menu item. So, lets present our (simple) `ComponentProvider` instance:
+```  
   package ols.tutorial;
-
+  
   import nl.lxtreme.ols.api.ui.ComponentProvider;
   import java.util.Date;
   import java.awt.event.*;
@@ -27,7 +27,7 @@ As mentioned, this tutorial is about implementing a ''Hello World'' menu, with a
     public void addedToContainer() {
       // Nothing
     }
-
+    
     public JComponent getComponent() {
       if (component == null) {
         // lazy create the returned instance...
@@ -35,11 +35,11 @@ As mentioned, this tutorial is about implementing a ''Hello World'' menu, with a
       }
       return component;
     }
-
+    
     public void removedFromContainer() {
       // Nothing
     }
-
+    
     private JMenu createMenu() {
       JMenu result = new JMenu("Hello World");
       JMenuItem item = new JMenuItem("say it...");
@@ -53,15 +53,16 @@ As mentioned, this tutorial is about implementing a ''Hello World'' menu, with a
       return result;
     }
   }
+```
 
-The class <tt>ols.tutorial.HelloWorldMenuProvider</tt> presented above is a simple implementation of the <tt>ComponentProvider</tt> interface. Both the <tt>addToContainer</tt> and <tt>removedFromContainer</tt> methods are empty (stub) methods, while the <tt>getComponent</tt> lazily creates its return value before returning it. The real "meat" of this class is in the <tt>createMenu</tt> method, which is responsible for creating the "Hello World" menu and adding a "say it..." menu item to this menu. When a user selects the "say it..." menu item, the added <tt>ActionListener</tt> is called. The <tt>actionPerformed</tt> method, in its turn, crafts a simple String-message and displays this message in a (Swing) dialog on screen.
+The class `ols.tutorial.HelloWorldMenuProvider` presented above is a simple implementation of the `ComponentProvider` interface. Both the `addToContainer` and `removedFromContainer` methods are empty (stub) methods, while the `getComponent` lazily creates its return value before returning it. 
+The real "meat" of this class is in the `createMenu` method, which is responsible for creating the "Hello World" menu and adding a "say it..." menu item to this menu. When a user selects the "say it..." menu item, the added `ActionListener` is called. The `actionPerformed` method, in its turn, crafts a simple String-message and displays this message in a (Swing) dialog on screen.
 
 
-=== The Manifest ===
+## The Manifest
 
-
-With the creation of the <tt>HelloWorldMenuProvider</tt> class, you almost done already. The only thing left, is to provide some additional metadata for the OLS client to recognize this class as valid extension point. This metadata is provided by means of a so-called manifest, which is added by default for each created JAR-file. For the component provider as denoted in this tutorial, the following manifest is sufficient (it should be placed in <tt>META-INF/MANIFEST.MF</tt>):
-
+With the creation of the `HelloWorldMenuProvider` class, you almost done already. The only thing left, is to provide some additional metadata for the OLS client to recognize this class as valid extension point. This metadata is provided by means of a so-called manifest, which is added by default for each created JAR-file. For the component provider as denoted in this tutorial, the following manifest is sufficient (it should be placed in `META-INF/MANIFEST.MF`):
+```
   Manifest-Version: 1.0
   Bundle-Name: Hello World Menu Bundle
   Bundle-SymbolicName: ols.tutorial.helloworld
@@ -69,17 +70,18 @@ With the creation of the <tt>HelloWorldMenuProvider</tt> class, you almost done 
   Import-Package: nl.lxtreme.ols.api.ui,javax.swing
   OLS-ComponentProvider: Menu
   OLS-ComponentProviderClass: ols.tutorial.HelloWorldMenuProvider
+```
 
-The <tt>Manifest-Version</tt> item is mandatory and fixed to the value "1.0". The last two lines are important, as they are required for the OLS client to pick up your extension point in the correct way. The <tt>OLS-ComponentProvider</tt> entry describes to the client that you're providing a new ''menu'' component, while the <tt>OLS-ComponentProviderClass</tt> denotes the complete class name of your <tt>ComponentProvider</tt> implementation (<tt>ols.tutorial.HelloWorldMenuProvider</tt> in this case). The other entries are needed for OSGi, and can be ignored for now.
-
-
-=== Putting it together ===
+The `Manifest-Version` item is mandatory and fixed to the value "1.0". The last two lines are important, as they are **required** for the OLS client to pick up your extension point in the correct way. The `OLS-ComponentProvider` entry describes to the client that you're providing a new _menu_ component, while the `OLS-ComponentProviderClass` denotes the complete class name of your `ComponentProvider` implementation (`ols.tutorial.HelloWorldMenuProvider` in this case). The other entries are needed for OSGi, and can be ignored for now.
 
 
-The OLS client defines a [http://ols.lxtreme.nl/index.html#downloads small API] with some common base classes to be used by extension points. All of these classes are needed in order to succesfully compile your code and create a valid extension point out of it. These classes are available in the API-package: an archive named like: <tt>ols-X.Y.Z-api.zip</tt> (where 'X.Y.Z' denote the main version of the used API). This archive provides you with all JAR-files that you might need for your extension point. You need to add those JAR-files to the classpath of your Java compiler in order to succesfully build your extension point. As of Java 6, this can easily be done in the following way (note the wildcard):
+## Putting it together
 
+
+The OLS client defines a [small API](http://ols.lxtreme.nl/index.html#downloads "To the download page of the OLS API") with some common base classes to be used by extension points. All of these classes are needed in order to succesfully compile your code and create a valid extension point out of it. These classes are available in the API-package: an archive named like: `ols-X.Y.Z-api.zip` (where 'X.Y.Z' denote the main version of the used API). This archive provides you with all JAR-files that you might need for your extension point. You need to add those JAR-files to the classpath of your Java compiler in order to succesfully build your extension point. As of Java 6, this can easily be done in the following way (note the wildcard):
+```
   javac -cp "/path/to/ols-X.Y.Z/lib/*" ols/tutorial/HelloWorldMenuProvider.java
-
+```
 The API (version 0.9.4) currently consists of the following JAR-files:
 
 * api-1.0.4.jar, the main API classes, '''always''' needed to compile your extension point;
@@ -90,7 +92,7 @@ The API (version 0.9.4) currently consists of the following JAR-files:
 * org.osgi.core-4.2.0.jar, provides the core OSGi classes, which are needed if you want to interact with the OSGi framework.
 
 
-==== Maven ====
+### Maven
 
 While it is relatively easy to compile and craft your own extension point bundle, it can be easier to make use of build tooling, such as Maven to do this for you. Maven works with certain conventions, and as long as you stick to these conventions, Maven provides you powerful tooling that "simply works". All configuration for Maven is placed in a so-called POM-file, which explains several things:
 
@@ -98,8 +100,8 @@ While it is relatively easy to compile and craft your own extension point bundle
 * The dependencies needed to build the project;
 * How the resulting artifact should be created.
 
-For our <tt>HelloWorldComponentProvider</tt> implementation, the corresponding <tt>pom.xml</tt> file looks like:
-
+For our `HelloWorldComponentProvider` implementation, the corresponding `pom.xml` file looks like:
+```
   <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -169,28 +171,28 @@ For our <tt>HelloWorldComponentProvider</tt> implementation, the corresponding <
         </plugins>
     </build>
   </project>
- 
+```
 In order to "comply" to the Maven conventions, you should set up your directory hierarchy as follows:
-
+```
   ./
   +- src/main/java
   |   + ols/tutorial
   |       + HelloWorldMenuProvider.java
   `- pom.xml
+```
+With this all in place, the only thing needed is a `mvn clean install` in the top-level directory (`./`), and wait for this command to finish. The first time you run this command, it takes a while because it needs to download some stuff from the Internet. The result of this command should be a (newly) created `target` folder, containing (among others) the file `ols.componentprovider.tutorial-1.0.0.jar`, which is your newly created extension point!
 
-With this all in place, the only thing needed is a <tt>mvn clean install</tt> in the top-level directory (<tt>./</tt>), and wait for this command to finish. The first time you run this command, it takes a while because it needs to download some stuff from the Internet. The result of this command should be a (newly) created <tt>target</tt> folder, containing (among others) the file <tt>ols.componentprovider.tutorial-1.0.0.jar</tt>, which is your newly created extension point!
 
+## Running
 
-=== Running ===
-
-In order for the OLS client to pick up your extension point, it need to be copied to your <tt>plugins</tt> directory of your OLS-client installation. This can be done while the client is running, so you do ''not'' need to restart it if already running. If everything went ok, after a few seconds, the log output of the OLS client should display something like:
-
+In order for the OLS client to pick up your extension point, it need to be copied to your `plugins` directory of your OLS-client installation. This can be done while the client is running, so you do _not_ need to restart it if already running. If everything went ok, after a few seconds, the log output of the OLS client should display something like:
+```
   [4/12/11 12:51:59 PM - INFO  - util.osgi.BundleServiceObserver]: New service (ols.tutorial.HelloWorldMenuProvider) registered ...
-
+```
 And the new menu should appear in your client's main menu bar. Selecting the "say it" menu item from this menu should greet you with a world-famous quote. 
 
-If you remove the same JAR-file from the <tt>plugins</tt> folder, the client should remove the menu from the menu bar, and your log output should display something like:
-
+If you remove the same JAR-file from the `plugins` folder, the client should remove the menu from the menu bar, and your log output should display something like:
+```
   [4/12/11 1:29:20 PM - INFO  - util.osgi.BundleServiceObserver]: Service (ols.tutorial.HelloWorldMenuProvider) unregistered ...
-
+```
 Now, go on and let your creativity flow...
