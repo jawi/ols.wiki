@@ -4,6 +4,8 @@ This page tries to answer some frequently asked questions on the OLS client. See
 
 ; Your client does not run. It cannot find the classes and/or complaints about incorrect version numbers! 
 : The OLS client is written in and for Java 6 or 7. Ensure you have installed the latest Java version (currently 7) on your system. For Windows/Linux, see [http://www.oracle.com/technetwork/java/javase/downloads/index.html this page]; for OSX, see [http://support.apple.com/kb/DL972 this knowledge base item] and [http://support.apple.com/kb/DL971 this knowledge base item], or use your regular Software Update mechanism.
+; When running your client on Linux, the only thing I see is a large gray rectangle, nothing more!
+: You are probably running a "non-re-parenting window manager", such as Awesome. There are several workarounds: either set the environment setting <tt>AWT_TOOLKIT=MToolkit; export AWT_TOOLKIT</tt>, or use a tool like <tt>wmname</tt> to let your JVM believe it is running on a different window manager. See [http://awesome.naquadah.org/wiki/Problems_with_Java this page] for more details on how to do that;
 ; I get a warning about RXTX version mismatches!
 : While the message is not really nice, you can consider it harmless. The reason for this message is that the client uses an "unofficial" version of the RXTX library. ''Note: this will be fixed in 0.9.5!''
 ; Your client crashes with an OutOfMemoryException on heap space!
