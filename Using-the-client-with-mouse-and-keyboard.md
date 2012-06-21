@@ -69,7 +69,17 @@ This page explains how to use the OLS client with mouse and keyboard. The assume
 <tr>
  <td><tt>Left click + mouse drag</tt></td>
  <th>drag view</th>
- <td>moves the view in the drag direction (both horizontally and vertically). Use <tt>ALT</tt> to force horizontal dragging only; use <tt>SHIFT + ALT</tt> to force vertical dragging only.</td>
+ <td>moves the view in the drag direction (both horizontally and vertically). Use <tt>ALT</tt> to force horizontal dragging only; use <tt>SHIFT + ALT</tt> to force vertical dragging only;</td>
+</tr>
+<tr>
+ <td><tt>Right click</tt> on channel label/cursor/signal</td>
+ <th>open context menu</th>
+ <td>opens up the context menu for the channel or cursor, providing access to additional functionality.</td>
+</tr>
+<tr>
+ <td><tt>Double click</tt> on channel label/cursor</td>
+ <th>edit properties</th>
+ <td>opens up the properties editor for a channel or cursor.</td>
 </tr>
 </tbody>
 <caption>An overview of the global key bindings in the OLS client</caption>
