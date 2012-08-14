@@ -5,6 +5,7 @@ Welcome to the Open Bench Logic Sniffer client wiki!
 These pages will provide some technical background information, as well as user information on the OLS client.
 
 * [[FAQ]], tries to answer the most (not so) frequently asked questions;
+* [[Setting-up-Eclipse]], explains how to import the OLS source code into Eclipse;
 * [[Architecture]], provides some explanation about the architecture of the client;
 * [[Roadmap]], provides the "long term" vision of the client;
 * [[Test charter]], explains the testing charter for future versions of the client;
