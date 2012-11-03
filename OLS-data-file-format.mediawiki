@@ -1,17 +1,16 @@
 == OLS data file format ==
 
-''version 1.4: November 20th, 2011''
+''version 1.5: November 3rd, 2012''
 
 
 For storing captured data to files, the OLS uses the data format as used by the original sump client. The format is plain text, and rather easy to parse.
 
-If a line starts with a semicolon (<tt>;</tt>), it will be regarded as a header, or metadata. These headers contain information about the actual sample data, such as sample rate, capture length, and so on. If a line does '''not''' start with a semicolon, but contains only ''digits'', ''hexadecimal digits'' and one ''at-sign'' (<tt>@</tt>), it will be regarded as sample data.
-All other lines are to be ignored.
+If a line starts with a semicolon (<tt>;</tt>), it will be regarded as metadata/header. These headers contain information about the actual sample data, such as sample rate, capture length, and so on. If a line does '''not''' start with a semicolon, but contains only ''digits'', ''hexadecimal digits'' and one ''at-sign'' (<tt>@</tt>), it will be regarded as sample data. All other lines (including empty lines) are to be ignored.
 
 Note that the current data file format is ''forward compatible'', meaning that data files produced by ''older'' versions of the client (or even the original SUMP-client) should be interpreted correctly by ''newer'' versions of the client. It is '''not''' guaranteed that data files written by ''newer'' versions of the client are be interpreted correctly by ''older'' versions of the client.
 
-=== Headers ===
 
+=== Headers ===
 
 Headers start with a semicolon and are always a single line (so, terminated with carriage-return and/or line-feed). Headers contain of a key-value pair separated by a colon (<tt>:</tt>). The format of a header is:
 
@@ -22,22 +21,43 @@ In which the ''&lt;name&gt;'' is a predefined header name (case sensitive!), and
 The following headers are understood by the current client (bold face denotes the latest changes in semantics):
 
 * <tt>Size</tt>: (integer, '''optional''') defines the absolute number of samples the file contains. If provided, it will be used to check the number of samples in the file. If absent, this check will be omitted and the total number of samples will be used as size instead;
-* <tt>Rate</tt>: (integer, mandatory) defines the original sample rate, in Hertz, at which the data was taken;
-* <tt>Channels</tt>: (integer, mandatory) defines the number of channels in the sample data, should be between <tt>0</tt>..<tt>32</tt> (inclusive);
-* <tt>EnabledChannels</tt>: (integer, optional) defines which channel(group)s are enabled, currently only groups of 8 channels can be enabled/disabled by this value;
+* <tt>Rate</tt>: (integer, '''mandatory''') defines the sample rate, in Hertz, at which the data was taken. A sample rate of <tt>-1</tt> indicates that there is ''no'' sample rate present and that the sample numbers should be regarded as state-numbers instead of time-based numbers;
+* <tt>Channels</tt>: (integer, '''mandatory''') defines the number of channels in the sample data, should be between <tt>0</tt> and <tt>32</tt> (inclusive);
+* <tt>EnabledChannels</tt>: (integer, '''optional''') defines the bit mask of which channel(group)s are enabled. If omitted, all channels are enabled;
 * <tt>Compressed</tt>: (boolean, '''optional''') only for backward compatibility, should always be set to <tt>true</tt>;
 * <tt>AbsoluteLength</tt>: (integer, '''optional''') defines the maximum timestamp in the capture. If omitted, the value of the ''last'' seen sample timestamp plus some padding will be used instead. Can be used together with the sample rate to determine the total capture time;
-* <tt>CursorEnabled</tt>: (boolean, optional) defines whether or not cursors are to be enabled, defaults to <tt>false</tt> (not enabled);
-* <tt>Cursor0</tt>..<tt>Cursor9</tt>: (long integer, optional) defines the time values of the individual cursors (up to ten), their values should be between 0 (zero) and <tt>AbsoluteLength</tt>;
+* <tt>CursorEnabled</tt>: (boolean, '''optional''') defines whether or not cursors are to be enabled, defaults to <tt>false</tt> (not enabled) if omitted;
+* <tt>Cursor0</tt>..<tt>Cursor9</tt>: (long integer, '''optional''') defines the time values of the individual cursors (up to ten), their values should be between <tt>0</tt> (zero) and <tt>AbsoluteLength</tt>. A value of <tt>-1</tt> means the cursor value is not used. Cursors may also be omitted from the output if not used;
 * <tt>CursorA</tt> is an alias for <tt>Cursor0</tt>, and is used for backward compatibility;
 * <tt>CursorB</tt> is an alias for <tt>Cursor1</tt>, and is used for backward compatibility;
-* <tt>TriggerPosition</tt>: (integer, optional) defines the sample number at which the (last) trigger fired. Should be between 0 (zero) and <tt>Size</tt>.
-
+* <tt>TriggerPosition</tt>: (integer, '''optional''') defines the sample number at which the (last) trigger fired. Should be between <tt>0</tt> (zero) and <tt>AbsoluteLength</tt>. A value of <tt>-1</tt> indicates that no trigger position is present.
 
 Integer values are expected to be ''32-bit signed values'', while long integers are expected to be ''64-bit signed values''. Booleans are expected as ''true'' or ''false'' string values. Note that unless otherwise noted, all values are considered zero-based, that is, starting at zero.
 
-=== Sample data ===
 
+=== Channels and enabled channels ====
+
+A note on the correlation of ''channels'' and ''enabled channels'': the value of ''channels'' indicates how many channels with data are to displayed. The ''enabled channels'' denotes the mapping between a 32-bit sample value and the actual channels, starting at the least-significant bit.
+
+==== Examples ====
+
+  ;channels: 8
+  ;enabledChannels: 255
+
+Denotes that there are 8 channels and that these channels should be mapped to the first 8 bits (= 255 = 0xFF) of each sample value. Another example:
+
+  ;channels: 8
+  ;enabledChannels: 65280
+
+In the above example, there are still 8 channels, but those channels are mapped to the second 8 bits (= 65280 = 0xFF00) of each sample value. 
+
+  ;channels: 3
+  ;enabledChannels: 21
+
+In this example, there are only 3 channels, which are to be mapped to bits 1, 3 and 5 of each sample value.
+
+
+=== Sample data ===
 
 Sample data are always a single line (similar as headers) consisting of hexadecimal digits (<tt>0-9</tt>, <tt>a-f</tt>, <tt>A-F</tt>) and an at-sign (<tt>@</tt>). The format of sample data is:
 
