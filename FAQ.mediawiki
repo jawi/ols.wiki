@@ -2,6 +2,8 @@ This page tries to answer some frequently asked questions on the OLS client. See
 
 == Software ==
 
+; Your client does not run; OSX tells me that the application is "damaged and can't be opened."
+: OSX 10.8 introduced a new security feature called Gatekeeper, which is enabled by default and prevents applications distributed outside of the Mac App Store from launching. There is a workaround for this by allowing applications to be installed from anywhere, see [http://www.yourkit.com/download/mountain_lion.html]. To summarize, you need to open "System Preferences > Security & Privacy" and set "Allow applications downloaded from:" (on the General tab) to "Anywhere". After the application is run at least once(!), you can revert this change if desired.
 ; Your client does not run. It cannot find the classes and/or complaints about incorrect version numbers! 
 : The OLS client is written in Java 7 and runs on Java 6 or 7. Ensure you have installed the latest Java version (currently 7) on your system. For Windows/Linux, see [http://www.oracle.com/technetwork/java/javase/downloads/index.html this page]; for OSX, see [http://support.apple.com/kb/DL972 this knowledge base item] and [http://support.apple.com/kb/DL971 this knowledge base item], or use your regular Software Update mechanism.
 ; When running your client on Linux, the only thing I see is a large gray rectangle, nothing more!
