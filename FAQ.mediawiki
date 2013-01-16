@@ -21,7 +21,7 @@ This page tries to answer some frequently asked questions on the OLS client. See
 ; Where can I find these implicit user settings? Where do you store them?
 : It depends on your host platform:
 * On Mac OS, they are stored in <tt>~/Library/Preferences/nl.lxtreme.ols.client.Application</tt>;
-* On Linux/Solaris, they are stored in <tt>~/.nl.lxtreme.ols.client.properties</tt>;
+* On Linux/Solaris, they are stored in <tt>~/.nl.lxtreme.ols.client.settings</tt>;
 * On Windows, they are stored either in:
 ** <tt>%LOCALAPPDATA%\nl.lxtreme.ols.client.properties</tt>, or 
 ** <tt>%APPDATA%\nl.lxtreme.ols.client.properties</tt>, or
