@@ -112,7 +112,6 @@ In which t<sub>abs</sub> represents the absolute time, sample<sub>#</sub> the sa
 
 When a trigger position is defined, that is, a value >= 0, we can use it to convert the absolute time values to relative time values and divide the timeline in two: the time *before* the trigger was raised, and the time at or *after* the trigger was raised. To convert an absolute time value to relative time, you simply subtract the trigger position from it:
 
-> t<sub>rel</sub> = t<sub>abs</sub> - t<sub>p</sub> = ( sample<sub>#</sub> / S<sub>r</sub> ) - t<sub>p</sub>
+> t<sub>rel</sub> = t<sub>abs</sub> - ( t<sub>p</sub> / S<sub>r</sub> ) = ( sample<sub>#</sub> - t<sub>p</sub> ) / S<sub>r</sub>
 
-In which t<sub>rel</sub> represents the relative time, t<sub>abs</sub> the absolute time, and t<sub>p</sub> the trigger position.
-
+In which t<sub>rel</sub> represents the relative time, t<sub>abs</sub> the absolute time, t<sub>p</sub> the trigger position and S<sub>r</sub> the sample rate in Hertz.
