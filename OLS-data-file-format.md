@@ -1,6 +1,6 @@
 ## OLS data file format
 
-*version 1.6: February 6th, 2013*
+*version 1.7: April 24th, 2015*
 
 For storing captured data to files, the OLS uses the data format as used by the original sump client. The format is plain text, and rather easy to parse.
 
@@ -18,17 +18,17 @@ In which the *&lt;name&gt;* is a predefined header name (case sensitive!), and t
 
 The following headers are understood by the current client (bold face denotes the latest changes in semantics):
 
-* `Size`: (integer, **optional**) defines the absolute number of samples the file contains. If provided, it will be used to check the number of samples in the file. If absent, this check will be omitted and the total number of samples will be used as size instead;
+* `Size`: (long integer, **optional**) defines the absolute number of samples the file contains. If provided, it will be used to check the number of samples in the file. If absent, this check will be omitted and the total number of samples will be used as size instead;
 * `Rate`: (integer, **mandatory**) defines the sample rate, in Hertz, at which the data was taken. A sample rate of `-1` indicates that there is *no* sample rate present and that the sample numbers should be regarded as state-numbers instead of time-based numbers;
 * `Channels`: (integer, **mandatory**) defines the number of channels in the sample data, should be between `0` (inclusive) and `32` (inclusive);
-* `EnabledChannels`: (integer, **optional**) defines the bit mask of which channel(group)s are enabled. If omitted, *all* channels are enabled;
+* `EnabledChannels`: (long integer, **optional**) defines the bit mask of which channel(group)s are enabled. If omitted, *all* channels are enabled;
 * `Compressed`: (boolean, **optional**) only for backward compatibility, should always be set to `true`;
-* `AbsoluteLength`: (integer, **optional**) defines the maximum timestamp in the capture. If omitted, the value of the *last* seen sample timestamp will be used instead. Can be used together with the sample rate to determine the total capture time;
+* `AbsoluteLength`: (long integer, **optional**) defines the maximum timestamp in the capture. If omitted, the value of the *last* seen sample timestamp will be used instead. Can be used together with the sample rate to determine the total capture time;
 * `CursorEnabled`: (boolean, **optional**) defines whether or not cursors are to be enabled, defaults to `false` (not enabled) if omitted;
 * `Cursor0`..`Cursor9`: (long integer, **optional**) defines the time values of the individual cursors (up to ten), their values should be between `0` (zero) and `AbsoluteLength`. A value of `-1` means the cursor value is not used. Undefined cursors *may* also be omitted from the output;
 * `CursorA` is an alias for `Cursor0`, and is used for backward compatibility;
 * `CursorB` is an alias for `Cursor1`, and is used for backward compatibility;
-* `TriggerPosition`: (integer, **optional**) defines the sample number at which the (last) trigger fired. Should be between `0` (zero) and `AbsoluteLength`. A value of `-1` indicates that *no* trigger position is present.
+* `TriggerPosition`: (long integer, **optional**) defines the sample number at which the (last) trigger fired. Should be between `0` (zero) and `AbsoluteLength`. A value of `-1` indicates that *no* trigger position is present.
 
 Integer values are expected to be *32-bit signed values*, while long integers are expected to be *64-bit signed values*. Booleans are expected as *true* or *false* string values. Note that unless otherwise noted, all values are considered zero-based, that is, starting at zero.
 
